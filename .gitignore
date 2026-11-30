@@ -1,0 +1,21 @@
+# This folder holds the whole Med-AI project, but only the website goes to GitHub.
+# Everything is ignored first, then the website files are let back in.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/katalog-produk.html
+!/assets/
+
+# Not used by the website any more (replaced by the narrated -en / -id versions)
+/assets/care-beyond-limits.mp4
+# Leftovers from video swaps
+/assets/*-tmp.mp4
+
+# Kept out on purpose (all stay on this computer):
+#   Additional Videos/, Other Video standby/  third-party clips with other companies' watermarks
+#   video/   full-quality masters, Flow clips, build scripts
+#   photos/  full-size originals and prompts
+#   med-ai mp3/  music files
+#   unslop/  review screenshots
+#   med_ai_tech_academy_landing_page.html  the first version

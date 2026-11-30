@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b365d">
+<title>Katalog Produk Mobilitas | Med-AI Tech Academy</title>
+<meta name="description" content="Katalog awal alat bantu mobilitas untuk lansia dan pasien yang sedang kami evaluasi untuk Indonesia. Daftarkan minat Anda untuk spesifikasi, harga dan jadwal demo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Med-AI Tech Academy">
+<meta property="og:title" content="Katalog Produk Mobilitas: daftarkan minat Anda">
+<meta property="og:description" content="Enam alat bantu mobilitas yang sedang kami evaluasi untuk rumah sakit, klinik, panti werdha dan keluarga di Indonesia.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Same palette as the landing page: ice gray, deep cobalt, steel blue, chrome */
+  --bg:#f8fafc;--surface:#fff;--raised:#eef2f6;
+  --ink:#1b365d;--ink-2:#3f5671;--muted:#5e7287;
+  --line:#d8e2e9;--line-2:#c5d2dc;
+  --accent:#4a7c9b;--accent-ink:#3e6c89;
+  --cobalt:#1b365d;--cobalt-top:#25466f;--cobalt-hover:#142a4a;
+  --navy-deep:#132743;--on-dark:#f8fafc;--on-dark-2:#c3d0db;
+  --amber-bg:#fdf6e7;--amber-line:#efd9a8;--amber-ink:#7a5410;
+  --ok:#2f7d5b;--err:#b4232c;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:"Manrope",ui-sans-serif,system-ui,sans-serif;
+  --text:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:var(--text);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;color:var(--ink)}
+h1{font-size:48px;line-height:1.08;letter-spacing:-.03em}
+h2{font-size:34px;line-height:1.15;letter-spacing:-.02em}
+h3{font-size:19px;line-height:1.3;font-weight:600}
+p{margin:0}
+.lead{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:40rem}
+.small{font-size:14px;line-height:1.55;color:var(--muted)}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:10px;border:1px solid transparent;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),transform 120ms var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(180deg,var(--cobalt-top),var(--cobalt));color:#fff;box-shadow:inset 0 1px 0 rgba(216,226,233,.28),0 1px 2px rgba(27,54,93,.24)}
+.btn-primary:hover{background:var(--cobalt-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--raised)}
+.btn-sm{height:38px;padding:0 14px;font-size:14px;border-radius:8px}
+.btn[aria-pressed="true"]{background:var(--raised);border-color:var(--accent);color:var(--ink)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(248,250,252,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:16px}
+.brand img{width:28px;height:28px}
+.nav-links{display:flex;gap:8px;align-items:center}
+
+/* Hero */
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;gap:20px}
+.notice{display:flex;gap:12px;align-items:flex-start;background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-ink);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55;max-width:46rem}
+.notice .icon{margin-top:3px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+/* Product grid */
+.section{padding:40px 0 72px}
+.section-head{display:grid;gap:8px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.card-media{aspect-ratio:16/10;background:linear-gradient(180deg,#eef2f6,#e3eaf0);display:grid;place-items:center;position:relative;color:var(--accent)}
+.card-media svg{width:96px;height:96px;stroke-width:1.2}
+.card-media .placeholder{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);border-radius:6px;padding:2px 8px}
+.card-num{position:absolute;top:12px;left:12px;font-family:var(--display);font-weight:600;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.badge{position:absolute;top:12px;right:12px;font-size:12px;font-weight:500;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:999px;padding:2px 10px}
+.card-body{padding:20px;display:grid;gap:14px;flex:1;align-content:start}
+.card-body p{color:var(--ink-2);font-size:15px}
+.feat{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:var(--ink-2)}
+.feat li{display:flex;gap:8px}
+.feat li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:9px}
+.fit{font-size:14px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fit b{color:var(--ink);font-weight:600}
+.caution{font-size:14px;line-height:1.5;color:var(--amber-ink);background:var(--amber-bg);border-radius:8px;padding:8px 10px}
+.card-foot{padding:0 20px 20px}
+.card-foot .btn{width:100%}
+
+/* Form */
+.form-section{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:64px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:start}
+.form-aside{display:grid;gap:16px;position:sticky;top:96px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;font-size:15px;color:var(--ink-2)}
+.steps b{font-family:var(--display);color:var(--ink);min-width:22px}
+form{display:grid;gap:22px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+legend{font-family:var(--display);font-weight:600;font-size:16px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px}
+label,.label{font-size:14px;font-weight:500;color:var(--ink)}
+.req{color:var(--err)}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;height:46px;border:1px solid var(--line-2);border-radius:10px;background:#fff;padding:0 12px;font-size:15px}
+textarea{height:96px;padding:10px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;cursor:pointer;background:#fff}
+.check input{margin-top:4px;width:16px;height:16px;accent-color:var(--cobalt)}
+.check:has(input:checked){border-color:var(--accent);background:#f3f7fa}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.consent input{margin-top:4px;width:16px;height:16px;accent-color:var(--cobalt)}
+.err-msg{color:var(--err);font-size:14px;min-height:1.2em}
+.result{display:none;border:1px solid var(--line);border-radius:12px;padding:18px;background:#f3f7fa;gap:12px}
+.result.show{display:grid}
+.result pre{margin:0;white-space:pre-wrap;font-family:var(--text);font-size:14px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:260px;overflow:auto}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Footer */
+footer{padding:40px 0 56px}
+footer .wrap{display:grid;gap:10px}
+
+@media (max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr;gap:28px}
+  .form-aside{position:static}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  h1{font-size:34px}
+  h2{font-size:26px}
+  .hero{padding:40px 0 24px}
+  .grid,.row,.checks{grid-template-columns:1fr}
+  .nav-links .btn-secondary{display:none}
+  .brand{font-size:14px;gap:8px;white-space:nowrap}
+  .brand img{width:24px;height:24px}
+  .nav-links .btn-primary{white-space:nowrap;padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Line icons for the product cards (no product photos until suppliers approve them) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-stand" viewBox="0 0 48 48"><circle cx="24" cy="7" r="3.5"/><path d="M24 11v15M17 17h14M24 26l-5 13M24 26l5 13"/><path d="M12 14v25M36 14v25M12 39h24"/><circle cx="12" cy="42" r="2.5"/><circle cx="36" cy="42" r="2.5"/></symbol>
+  <symbol id="i-chair" viewBox="0 0 48 48"><circle cx="20" cy="7" r="3.5"/><path d="M20 12v13h11l5 11"/><path d="M20 18h8"/><circle cx="19" cy="34" r="9"/><circle cx="37" cy="40" r="3"/></symbol>
+  <symbol id="i-scooter" viewBox="0 0 48 48"><path d="M33 8h5M36 8l-3 24"/><path d="M14 20h12v8H12z"/><path d="M8 32h32"/><circle cx="12" cy="37" r="4"/><circle cx="36" cy="37" r="4"/><path d="M14 20v-6h6"/></symbol>
+  <symbol id="i-fold" viewBox="0 0 48 48"><path d="M16 8h16v14H16z"/><path d="M14 22h20l-4 14H18z"/><circle cx="16" cy="40" r="3.5"/><circle cx="32" cy="40" r="3.5"/><path d="M8 18l4-4M40 18l-4-4"/></symbol>
+  <symbol id="i-sensor" viewBox="0 0 48 48"><circle cx="20" cy="7" r="3.5"/><path d="M20 12v13h11l5 11"/><circle cx="19" cy="34" r="9"/><path d="M40 20a8 8 0 0 1 0 10M43 16a13 13 0 0 1 0 18"/></symbol>
+  <symbol id="i-exo" viewBox="0 0 48 48"><circle cx="24" cy="6" r="3.5"/><path d="M24 10v14"/><path d="M16 20h16"/><path d="M24 24l-6 10-2 10M24 24l6 10 2 10"/><path d="M15 33h6M27 33h6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="" width="28" height="28">Med-AI Tech Academy</a>
+    <nav class="nav-links" aria-label="Navigasi">
+      <a class="btn btn-secondary btn-sm" href="#produk">Lihat produk</a>
+      <a class="btn btn-primary btn-sm" href="#minat">Daftarkan minat</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">Katalog produk · Program uji minat 2026</span>
+      <h1>Alat bantu mobilitas untuk lansia dan pasien</h1>
+      <p class="lead">Kami sedang mengevaluasi enam alat bantu mobilitas untuk rumah sakit, klinik, panti werdha dan keluarga di Indonesia. Pilih produk yang Anda minati, lalu kami akan menghubungi Anda dengan spesifikasi, harga dan jadwal demo.</p>
+      <div class="notice" role="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>Produk-produk ini masih dalam tahap evaluasi dan belum dijual di Indonesia. Spesifikasi, harga, dan status izin edar akan dikonfirmasi bersama pemasok sebelum penawaran resmi. Video demo dapat dilihat saat presentasi atau kunjungan.</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#minat">Daftarkan minat <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-secondary" href="#produk">Lihat 6 produk</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="produk" aria-labelledby="produk-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Produk dalam evaluasi</span>
+        <h2 id="produk-title">Enam produk, satu tujuan: mobilitas yang lebih aman</h2>
+        <p class="small">Fitur di bawah ini berdasarkan materi pemasok dan masih menunggu konfirmasi spesifikasi resmi.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-product="P1">
+          <div class="card-media"><span class="card-num">01</span><span class="badge">Dalam evaluasi</span><svg class="icon" aria-hidden="true"><use href="#i-stand"/></svg><span class="placeholder">Foto produk menyusul</span></div>
+          <div class="card-body">
+            <h3>Kursi Roda Elektrik Bantu Berdiri</h3>
+            <p>Kursi roda elektrik yang dapat mengangkat pengguna dari posisi duduk ke berdiri dengan penyangga badan.</p>
+            <ul class="feat">
+              <li>Berubah dari posisi duduk ke berdiri</li>
+              <li>Tali penyangga badan saat berdiri dan melangkah</li>
+              <li>Kendali joystick di sandaran tangan</li>
+            </ul>
+            <p class="fit"><b>Cocok untuk:</b> rumah sakit, pusat rehabilitasi dan panti werdha, digunakan dengan pendampingan tenaga kesehatan.</p>
+          </div>
+          <div class="card-foot"><button class="btn btn-secondary btn-sm pick" type="button" aria-pressed="false">Saya tertarik</button></div>
+        </article>
+
+        <article class="card" data-product="P2">
+          <div class="card-media"><span class="card-num">02</span><span class="badge">Dalam evaluasi</span><svg class="icon" aria-hidden="true"><use href="#i-chair"/></svg><span class="placeholder">Foto produk menyusul</span></div>
+          <div class="card-body">
+            <h3>Kursi Roda Elektrik Lipat dengan Remote Layar</h3>
+            <p>Kursi roda elektrik ringkas yang dapat dilipat, dengan remote berlayar dan tombol SOS.</p>
+            <ul class="feat">
+              <li>Dapat dilipat untuk disimpan atau dibawa</li>
+              <li>Remote dengan layar dan tombol darurat SOS</li>
+              <li>Kendali joystick di sandaran tangan</li>
+            </ul>
+            <p class="fit"><b>Cocok untuk:</b> pengguna kursi roda di rumah, klinik dan fasilitas umum.</p>
+          </div>
+          <div class="card-foot"><button class="btn btn-secondary btn-sm pick" type="button" aria-pressed="false">Saya tertarik</button></div>
+        </article>
+
+        <article class="card" data-product="P3">
+          <div class="card-media"><span class="card-num">03</span><span class="badge">Dalam evaluasi</span><svg class="icon" aria-hidden="true"><use href="#i-scooter"/></svg><span class="placeholder">Foto produk menyusul</span></div>
+          <div class="card-body">
+            <h3>Skuter Mobilitas Lipat 4 Roda</h3>
+            <p>Skuter elektrik empat roda dengan kursi dan setang kemudi, yang dapat dilipat dengan cepat.</p>
+            <ul class="feat">
+              <li>Dibuka dan dilipat dalam beberapa langkah</li>
+              <li>Empat roda untuk kestabilan</li>
+              <li>Kursi dengan sandaran dan setang kemudi</li>
+            </ul>
+            <p class="fit"><b>Cocok untuk:</b> lansia yang masih dapat duduk dan mengemudi sendiri untuk jarak dekat.</p>
+          </div>
+          <div class="card-foot"><button class="btn btn-secondary btn-sm pick" type="button" aria-pressed="false">Saya tertarik</button></div>
+        </article>
+
+        <article class="card" data-product="P4">
+          <div class="card-media"><span class="card-num">04</span><span class="badge">Dalam evaluasi</span><svg class="icon" aria-hidden="true"><use href="#i-fold"/></svg><span class="placeholder">Foto produk menyusul</span></div>
+          <div class="card-body">
+            <h3>Kursi Roda Pintar Lipat Ringkas</h3>
+            <p>Kursi roda elektrik empat roda yang dapat dilipat tegak dan ditarik seperti troli.</p>
+            <ul class="feat">
+              <li>Dilipat tegak dan ditarik seperti troli</li>
+              <li>Empat roda dengan kursi berbantalan</li>
+              <li>Kendali di sandaran tangan</li>
+            </ul>
+            <p class="fit"><b>Cocok untuk:</b> keluarga yang sering bepergian dan butuh kursi roda yang mudah disimpan.</p>
+          </div>
+          <div class="card-foot"><button class="btn btn-secondary btn-sm pick" type="button" aria-pressed="false">Saya tertarik</button></div>
+        </article>
+
+        <article class="card" data-product="P5">
+          <div class="card-media"><span class="card-num">05</span><span class="badge">Dalam evaluasi</span><svg class="icon" aria-hidden="true"><use href="#i-sensor"/></svg><span class="placeholder">Foto produk menyusul</span></div>
+          <div class="card-body">
+            <h3>Kursi Roda Elektrik dengan Sensor Rintangan</h3>
+            <p>Kursi roda elektrik ringkas dengan sensor rintangan, yang mudah masuk lift dan melewati pintu.</p>
+            <ul class="feat">
+              <li>Sensor untuk mendeteksi rintangan di sekitar</li>
+              <li>Remote berlayar dan kendali joystick</li>
+              <li>Ukuran ringkas untuk lift dan pintu</li>
+            </ul>
+            <p class="fit"><b>Cocok untuk:</b> pengguna kursi roda di gedung, apartemen dan rumah sakit.</p>
+          </div>
+          <div class="card-foot"><button class="btn btn-secondary btn-sm pick" type="button" aria-pressed="false">Saya tertarik</button></div>
+        </article>
+
+        <article class="card" data-product="P6">
+          <div class="card-media"><span class="card-num">06</span><span class="badge">Dalam evaluasi</span><svg class="icon" aria-hidden="true"><use href="#i-exo"/></svg><span class="placeholder">Foto produk menyusul</span></div>
+          <div class="card-body">
+            <h3>Exoskeleton Pinggul Bantu Langkah</h3>
+            <p>Perangkat yang dipakai di pinggul dan paha untuk membantu langkah saat naik tangga dan mendaki.</p>
+            <ul class="feat">
+              <li>Bantuan tenaga saat naik tangga dan mendaki</li>
+              <li>Aplikasi ponsel dengan pengenalan gerak AI</li>
+              <li>Statistik aktivitas di aplikasi</li>
+            </ul>
+            <p class="fit"><b>Cocok untuk:</b> orang dewasa yang dapat berjalan sendiri, misalnya tenaga kesehatan dan perawat.</p>
+            <p class="caution">Bukan alat terapi. Perangkat jenis ini umumnya tidak untuk pengguna dengan gangguan keseimbangan atau mobilitas, kecuali dinyatakan lain oleh pabrikan.</p>
+          </div>
+          <div class="card-foot"><button class="btn btn-secondary btn-sm pick" type="button" aria-pressed="false">Saya tertarik</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="minat" aria-labelledby="minat-title">
+    <div class="wrap form-grid">
+      <div class="form-aside">
+        <span class="kicker">Formulir minat</span>
+        <h2 id="minat-title">Daftarkan minat Anda</h2>
+        <p class="small">Pengisian sekitar 2 menit. Tidak ada kewajiban membeli.</p>
+        <ol class="steps">
+          <li><b>1</b><span>Pilih produk dan isi data institusi Anda.</span></li>
+          <li><b>2</b><span>Kirim melalui WhatsApp ke tim kami.</span></li>
+          <li><b>3</b><span>Kami menghubungi Anda dengan spesifikasi, harga dan jadwal demo.</span></li>
+        </ol>
+      </div>
+
+      <form id="interestForm" novalidate>
+        <fieldset>
+          <legend>Produk yang diminati <span class="req">*</span></legend>
+          <div class="checks" id="productChecks">
+            <label class="check"><input type="checkbox" name="produk" value="P1"><span>01 · Kursi Roda Elektrik Bantu Berdiri</span></label>
+            <label class="check"><input type="checkbox" name="produk" value="P2"><span>02 · Kursi Roda Elektrik Lipat dengan Remote Layar</span></label>
+            <label class="check"><input type="checkbox" name="produk" value="P3"><span>03 · Skuter Mobilitas Lipat 4 Roda</span></label>
+            <label class="check"><input type="checkbox" name="produk" value="P4"><span>04 · Kursi Roda Pintar Lipat Ringkas</span></label>
+            <label class="check"><input type="checkbox" name="produk" value="P5"><span>05 · Kursi Roda Elektrik dengan Sensor Rintangan</span></label>
+            <label class="check"><input type="checkbox" name="produk" value="P6"><span>06 · Exoskeleton Pinggul Bantu Langkah</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Data Anda</legend>
+          <div class="row">
+            <div class="field"><label for="nama">Nama lengkap <span class="req">*</span></label><input id="nama" name="nama" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="jabatan">Jabatan</label><input id="jabatan" name="jabatan" type="text" autocomplete="organization-title"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="institusi">Nama institusi <span class="req">*</span></label><input id="institusi" name="institusi" type="text" autocomplete="organization" required></div>
+            <div class="field"><label for="jenis">Jenis institusi <span class="req">*</span></label>
+              <select id="jenis" name="jenis" required>
+                <option value="">Pilih</option>
+                <option>Rumah sakit</option><option>Klinik</option><option>Pusat rehabilitasi</option><option>Panti werdha</option><option>Layanan home care</option><option>Distributor alat kesehatan</option><option>Pribadi / keluarga</option><option>Lainnya</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="kota">Kota <span class="req">*</span></label><input id="kota" name="kota" type="text" autocomplete="address-level2" required></div>
+            <div class="field"><label for="wa">Nomor WhatsApp <span class="req">*</span></label><input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx atau +62" required></div>
+          </div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Kebutuhan</legend>
+          <div class="row">
+            <div class="field"><label for="jumlah">Perkiraan jumlah unit</label>
+              <select id="jumlah" name="jumlah"><option value="">Pilih</option><option>1 unit</option><option>2–5 unit</option><option>6–10 unit</option><option>Lebih dari 10 unit</option><option>Belum tahu</option></select>
+            </div>
+            <div class="field"><label for="waktu">Kapan dibutuhkan</label>
+              <select id="waktu" name="waktu"><option value="">Pilih</option><option>Dalam 3 bulan</option><option>3–6 bulan</option><option>6–12 bulan</option><option>Belum tahu</option></select>
+            </div>
+          </div>
+          <div class="field"><label for="anggaran">Perkiraan anggaran per unit (opsional)</label>
+            <select id="anggaran" name="anggaran"><option value="">Pilih</option><option>Di bawah Rp10 juta</option><option>Rp10–25 juta</option><option>Rp25–50 juta</option><option>Di atas Rp50 juta</option><option>Belum tahu</option></select>
+          </div>
+          <div class="field"><span class="label">Yang Anda butuhkan</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="layanan" value="Demo langsung"><span>Demo langsung</span></label>
+              <label class="check"><input type="checkbox" name="layanan" value="Pelatihan penggunaan"><span>Pelatihan penggunaan</span></label>
+              <label class="check"><input type="checkbox" name="layanan" value="Penawaran harga"><span>Penawaran harga</span></label>
+              <label class="check"><input type="checkbox" name="layanan" value="Opsi sewa"><span>Opsi sewa</span></label>
+            </div>
+          </div>
+          <div class="field"><label for="catatan">Catatan</label><textarea id="catatan" name="catatan" placeholder="Contoh: untuk pasien pasca stroke di bangsal rehabilitasi"></textarea></div>
+        </fieldset>
+
+        <label class="consent"><input type="checkbox" id="setuju" required><span>Saya setuju data ini digunakan oleh Med-AI Tech Academy untuk menghubungi saya terkait produk di atas, sesuai Undang-Undang Pelindungan Data Pribadi. <span class="req">*</span></span></label>
+
+        <p class="err-msg" id="errMsg" role="alert"></p>
+        <div><button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>Kirim via WhatsApp</button></div>
+
+        <div class="result" id="result" aria-live="polite">
+          <p id="resultText"></p>
+          <pre id="resultMsg"></pre>
+          <div class="result-actions">
+            <a class="btn btn-primary btn-sm" id="waOpen" href="#" target="_blank" rel="noopener" hidden>Buka WhatsApp</a>
+            <button class="btn btn-secondary btn-sm" type="button" id="copyBtn">Salin pesan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="" width="28" height="28">Med-AI Tech Academy</a>
+    <p class="small">Informasi di halaman ini bersifat awal untuk mengukur minat. Produk belum tersedia untuk dijual di Indonesia, dan tidak ada klaim terapi atau pengobatan. Spesifikasi, harga dan izin edar dikonfirmasi bersama pemasok sebelum penawaran resmi.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- Settings ----------
+     whatsapp: the team number, international format, digits only, e.g. '6281234567890' (62 = Indonesia, no leading 0).
+     sheetEndpoint: optional Google Apps Script web-app URL; when set, each submission is also saved to a Google Sheet. */
+  var CONFIG = { whatsapp: '', sheetEndpoint: '' };
+
+  var NAMES = {
+    P1: 'Kursi Roda Elektrik Bantu Berdiri',
+    P2: 'Kursi Roda Elektrik Lipat dengan Remote Layar',
+    P3: 'Skuter Mobilitas Lipat 4 Roda',
+    P4: 'Kursi Roda Pintar Lipat Ringkas',
+    P5: 'Kursi Roda Elektrik dengan Sensor Rintangan',
+    P6: 'Exoskeleton Pinggul Bantu Langkah'
+  };
+
+  var form = document.getElementById('interestForm');
+  var boxes = function(){ return Array.prototype.slice.call(document.querySelectorAll('#productChecks input')); };
+
+  // "Saya tertarik" on a card ticks that product in the form and toggles the button.
+  function syncButtons(){
+    var picked = boxes().filter(function(b){ return b.checked; }).map(function(b){ return b.value; });
+    document.querySelectorAll('.card').forEach(function(card){
+      var on = picked.indexOf(card.dataset.product) > -1;
+      var btn = card.querySelector('.pick');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? 'Dipilih ✓' : 'Saya tertarik';
+    });
+  }
+  document.querySelectorAll('.pick').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.closest('.card').dataset.product;
+      var box = boxes().filter(function(b){ return b.value === id; })[0];
+      box.checked = !box.checked;
+      syncButtons();
+    });
+  });
+  boxes().forEach(function(b){ b.addEventListener('change', syncButtons); });
+
+  function val(id){ var el = document.getElementById(id); return (el && el.value || '').trim(); }
+  function listChecked(name){
+    return Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]:checked')).map(function(b){ return b.value; });
+  }
+
+  function buildMessage(d){
+    var lines = [
+      'Halo Med-AI Tech Academy, saya tertarik dengan produk berikut:',
+      d.produk.map(function(p){ return '- ' + NAMES[p]; }).join('\n'),
+      '',
+      'Nama: ' + d.nama + (d.jabatan ? ' (' + d.jabatan + ')' : ''),
+      'Institusi: ' + d.institusi + ' · ' + d.jenis,
+      'Kota: ' + d.kota,
+      'WhatsApp: ' + d.wa
+    ];
+    if (d.email) lines.push('Email: ' + d.email);
+    if (d.jumlah) lines.push('Jumlah unit: ' + d.jumlah);
+    if (d.waktu) lines.push('Dibutuhkan: ' + d.waktu);
+    if (d.anggaran) lines.push('Anggaran per unit: ' + d.anggaran);
+    if (d.layanan.length) lines.push('Kebutuhan: ' + d.layanan.join(', '));
+    if (d.catatan) lines.push('Catatan: ' + d.catatan);
+    return lines.join('\n');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = document.getElementById('errMsg');
+    var d = {
+      produk: listChecked('produk'), nama: val('nama'), jabatan: val('jabatan'), institusi: val('institusi'),
+      jenis: val('jenis'), kota: val('kota'), wa: val('wa'), email: val('email'), jumlah: val('jumlah'),
+      waktu: val('waktu'), anggaran: val('anggaran'), layanan: listChecked('layanan'), catatan: val('catatan')
+    };
+    var missing = [];
+    if (!d.produk.length) missing.push('produk');
+    if (!d.nama) missing.push('nama');
+    if (!d.institusi) missing.push('institusi');
+    if (!d.jenis) missing.push('jenis institusi');
+    if (!d.kota) missing.push('kota');
+    if (!/^\+?[0-9 ()-]{8,}$/.test(d.wa)) missing.push('nomor WhatsApp yang valid');
+    if (!document.getElementById('setuju').checked) missing.push('persetujuan data');
+    if (missing.length){ err.textContent = 'Mohon lengkapi: ' + missing.join(', ') + '.'; return; }
+    err.textContent = '';
+
+    var msg = buildMessage(d);
+
+    // Optional: save to a Google Sheet through an Apps Script web app.
+    if (CONFIG.sheetEndpoint) {
+      var body = new URLSearchParams();
+      Object.keys(d).forEach(function(k){ body.append(k, Array.isArray(d[k]) ? d[k].join(', ') : d[k]); });
+      body.append('waktu_kirim', new Date().toISOString());
+      fetch(CONFIG.sheetEndpoint, { method: 'POST', mode: 'no-cors', body: body }).catch(function(){});
+    }
+
+    var result = document.getElementById('result');
+    var waOpen = document.getElementById('waOpen');
+    document.getElementById('resultMsg').textContent = msg;
+    if (CONFIG.whatsapp) {
+      var url = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
+      waOpen.href = url; waOpen.hidden = false;
+      document.getElementById('resultText').textContent = 'Terima kasih. WhatsApp akan terbuka dengan pesan Anda; tekan kirim untuk menyelesaikan.';
+      window.open(url, '_blank', 'noopener');
+    } else {
+      waOpen.hidden = true;
+      document.getElementById('resultText').textContent = 'Terima kasih. Nomor WhatsApp tim kami belum dipasang di halaman ini, jadi salin pesan di bawah dan kirimkan kepada kami.';
+    }
+    result.classList.add('show');
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = document.getElementById('resultMsg').textContent;
+    var btn = this;
+    function done(){ btn.textContent = 'Tersalin ✓'; setTimeout(function(){ btn.textContent = 'Salin pesan'; }, 2000); }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function(){});
+    else { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (x) {} t.remove(); }
+  });
+})();
+</script>
+</body>
+</html>

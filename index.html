@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b365d">
+<title>Med-AI Tech Academy | Healthcare technology and AI training in Indonesia</title>
+<meta name="description" content="Hands-on medical AI, robotics and rehabilitation technology training for Indonesia's healthcare teams, with a technology showroom, AI integration and workforce development.">
+<!-- Link previews (WhatsApp, LinkedIn, Facebook). On the live domain, change og:image and og:url to full
+     addresses, e.g. https://www.your-domain.id/assets/og-image.jpg, or WhatsApp will not show the picture. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Med-AI Tech Academy">
+<meta property="og:title" content="Med-AI Tech Academy: hands-on medical AI and robotics training">
+<meta property="og:description" content="Training, a technology showroom and local AI for Indonesia's nurses, doctors, hospitals and families.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Med-AI Tech Academy: a trainer walks beside a man using a hip exoskeleton in the showroom">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Cool metallic palette
+     Ice Gray #F8FAFC background · Deep Cobalt #1B365D headers and primary buttons
+     Metallic Steel Blue #4A7C9B accent · Chrome Highlight #D8E2E9 dividers and icons on dark */
+  --bg:#f8fafc;--surface:#fff;--raised:#eef2f6;
+  --ink:#1b365d;--ink-2:#3f5671;--muted:#5e7287;
+  --line:#d8e2e9;--line-2:#c5d2dc;
+  /* Steel blue: icons and large marks; the darker shade carries small text (5.4:1 on ice gray) */
+  --accent:#4a7c9b;--accent-hover:#3e6c89;--accent-ink:#3e6c89;
+  /* Deep cobalt primary button with a brushed-metal top light */
+  --cobalt:#1b365d;--cobalt-top:#25466f;--cobalt-hover:#142a4a;
+  /* Dark sections */
+  --navy:#1b365d;--navy-deep:#132743;--on-dark:#f8fafc;--on-dark-2:#c3d0db;--on-dark-3:#9fb2c3;--line-dark:rgba(216,226,233,.18);--accent-on-dark:#d8e2e9;
+  /* Monitor moment */
+  --screen:#0f2240;--screen-raised:#1a3357;--ecg:#4cc38a;--spo2:#7fb6d9;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:"Manrope",ui-sans-serif,system-ui,sans-serif;
+  --text:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--text);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img,svg{display:block}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.icon.sm{width:16px;height:16px}
+.wrap{width:min(1200px,100% - 64px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* Type */
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;color:var(--ink)}
+h1{font-size:56px;line-height:1.06;letter-spacing:-.03em}
+h2{font-size:40px;line-height:1.15;letter-spacing:-.02em}
+h3{font-size:18px;line-height:1.35;font-weight:600}
+p{margin:0}
+.lead{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:36rem}
+.body{font-size:16px;color:var(--ink-2);max-width:40rem}
+.small{font-size:14px;line-height:1.55;color:var(--muted)}
+.num{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Signature: the heartbeat line from the logo */
+.pulse{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.pulse svg{width:32px;height:12px;stroke:var(--accent);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.on-dark .pulse{color:var(--on-dark-2)}
+.on-dark .pulse svg{stroke:var(--accent-on-dark)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),color 160ms var(--ease),transform 120ms var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(180deg,var(--cobalt-top),var(--cobalt));color:#fff;box-shadow:inset 0 1px 0 rgba(216,226,233,.28),0 1px 2px rgba(27,54,93,.24)}
+.btn-primary:hover{background:var(--cobalt-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--raised)}
+.btn-sm{height:36px;padding:0 16px;font-size:14px;border-radius:8px}
+.on-dark .btn-secondary{background:transparent;color:var(--on-dark);border-color:rgba(255,255,255,.24)}
+.on-dark .btn-secondary:hover{background:rgba(255,255,255,.06)}
+.link{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:var(--accent-ink);transition:color 160ms var(--ease)}
+.link:hover{color:var(--ink)}
+.link .icon{width:16px;height:16px}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{height:64px;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--ink);margin-right:auto}
+.brand img{height:32px;width:auto}
+.brand span{white-space:nowrap}
+.links{display:flex;gap:4px}
+.links a{height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink-2);transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.links a:hover{background:var(--raised);color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;padding:2px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface)}
+.lang button{height:28px;min-width:36px;padding:0 8px;border:0;border-radius:6px;background:transparent;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.lang button[aria-pressed="true"]{background:var(--raised);color:var(--ink)}
+.menu-btn{display:none;width:36px;height:36px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);align-items:center;justify-content:center;cursor:pointer}
+.mobile-links{display:none}
+
+/* Hero */
+.hero{padding:96px 0}
+.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:64px;align-items:center}
+.hero h1{margin:20px 0 24px;max-width:600px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.rise{animation:rise 480ms var(--ease) both}
+.rise:nth-child(2){animation-delay:50ms}.rise:nth-child(3){animation-delay:100ms}.rise:nth-child(4){animation-delay:150ms}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* The moment: showroom demo route with a live vital-sign monitor */
+.panel{background:var(--screen);color:var(--on-dark);border-radius:16px;box-shadow:inset 0 1px 0 rgba(216,226,233,.14),0 12px 32px rgba(27,54,93,.18),0 1px 2px rgba(27,54,93,.10);overflow:hidden;animation-delay:120ms}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line-dark)}
+.panel-head strong{display:block;font-family:var(--display);font-weight:600;font-size:15px}
+.panel-head span{font-size:13px;color:var(--on-dark-3)}
+.panel-head .num{color:var(--on-dark-3);white-space:nowrap}
+.panel-body{display:grid;grid-template-columns:208px 1fr}
+.stations{list-style:none;margin:0;padding:12px;display:grid;gap:4px;align-content:start;border-right:1px solid var(--line-dark)}
+.station{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 8px;border-radius:8px;font-size:13px;line-height:1.35;color:var(--on-dark-3)}
+.station .n{width:16px;flex:none;font-family:var(--mono);font-size:12px;text-align:center}
+.station.done{color:var(--on-dark-2)}
+.station.done .icon{width:16px;height:16px;color:var(--ecg)}
+.station.now{background:var(--screen-raised);color:var(--on-dark);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.station.now .n{color:var(--spo2)}
+.monitor{padding:20px;display:grid;gap:16px;align-content:start}
+.monitor-top{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--on-dark-3)}
+.trace{position:relative;height:96px;border-radius:8px;overflow:hidden;background-color:#132a4c;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:16px 16px}
+.trace svg{position:absolute;inset:0;width:100%;height:100%}
+.trace path{fill:none;stroke:var(--ecg);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sweep-track{position:absolute;inset:0;animation:sweep 3.6s linear infinite}
+.sweep-track i{position:absolute;top:0;bottom:0;right:0;width:24px;background:linear-gradient(90deg,#132a4c 60%,rgba(19,42,76,0))}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.vitals{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border-radius:8px;overflow:hidden}
+.vital{background:var(--screen);padding:12px 12px 12px 0}
+.vital:nth-child(even){padding-left:16px}
+.vital span{display:block;font-size:12px;color:var(--on-dark-3)}
+.vital b{font-family:var(--display);font-weight:500;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--on-dark)}
+.vital small{font-size:13px;color:var(--on-dark-3);margin-left:4px}
+.vital.hr b{color:var(--ecg)}
+.vital.spo2 b{color:var(--spo2)}
+.panel-foot{display:flex;gap:12px;align-items:flex-start;padding:16px 20px;border-top:1px solid var(--line-dark);font-size:14px;line-height:1.5;color:var(--on-dark-2)}
+.panel-foot .icon{color:var(--on-dark-3);margin-top:2px}
+.panel-foot b{display:block;font-weight:500;font-size:12px;color:var(--on-dark-3)}
+
+/* Facts row */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{display:flex;gap:12px;padding:24px 24px 24px 0}
+.fact+.fact{padding-left:24px;border-left:1px solid var(--line)}
+.fact .icon{color:var(--accent);margin-top:3px}
+.fact strong{display:block;font-size:15px;font-weight:500}
+.fact span{font-size:14px;color:var(--muted)}
+
+/* Sections */
+section{padding:112px 0}
+[hidden]{display:none!important}
+
+/* Brand film as a faded background behind the hero */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero>.wrap{position:relative;z-index:1}
+.hero h1,.hero .lead,.hero .pulse{text-shadow:0 0 14px rgba(248,250,252,.95),0 0 3px rgba(248,250,252,.9)}
+.hero-media{position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--bg) url("assets/hero-loop-poster.jpg") center/cover no-repeat}
+.hero-media video{width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(.96)}
+.hero-media:after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(248,250,252,.9) 0%,rgba(248,250,252,.8) 44%,rgba(248,250,252,.34) 70%,rgba(248,250,252,.2) 100%),
+  linear-gradient(180deg,rgba(248,250,252,.5) 0%,rgba(248,250,252,0) 18%,rgba(248,250,252,0) 82%,rgba(248,250,252,.9) 100%)}
+
+/* "Care beyond limits" 40-second film section */
+.vision-film{margin:0}
+.vision-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:var(--navy);box-shadow:0 12px 32px rgba(27,54,93,.16),0 0 0 1px var(--line)}
+.vision-film figcaption{margin-top:12px}
+
+/* Full film with sound, opened from the hero */
+.film-dialog{width:min(1120px,100% - 32px);max-width:none;padding:0;border:0;border-radius:16px;background:var(--navy-deep);color:var(--on-dark);box-shadow:0 24px 64px rgba(19,39,67,.4);overflow:hidden}
+.film-dialog::backdrop{background:rgba(19,39,67,.72)}
+.film-dialog video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--navy-deep)}
+.film-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 20px;font-size:14px;color:var(--on-dark-2)}
+.film-bar b{font-family:var(--display);font-weight:600;font-size:15px;color:var(--on-dark);margin-right:8px}
+.film-close{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-dark);background:transparent;color:var(--on-dark);font-size:14px;font-weight:500;cursor:pointer;transition:background-color 160ms var(--ease)}
+.film-close:hover{background:rgba(216,226,233,.08)}
+.btn .play{width:16px;height:16px;fill:currentColor;stroke:none}
+
+/* ===== From 21st.dev, ported to plain CSS ===== */
+
+/* Background Snippets "Noise effect11" (21st): spotlight + fading grid + film grain.
+   Colours swapped to the brand: steel spotlight, chrome grid, on deep cobalt. */
+.fx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.fx-spot{position:absolute;inset:0;background:radial-gradient(circle 640px at 50% 0,rgba(74,124,155,.5),rgba(74,124,155,0) 70%)}
+.fx-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(216,226,233,.11) 1px,transparent 1px),linear-gradient(to bottom,rgba(216,226,233,.11) 1px,transparent 1px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 12%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 85% 55% at 50% 12%,#000 70%,transparent 100%)}
+.fx-grain{position:absolute;top:-96px;right:-96px;bottom:-96px;left:-96px;background-image:var(--noise,none);background-size:192px 192px;image-rendering:pixelated;animation:grain 1s steps(8) infinite}
+@keyframes grain{0%{transform:translate(0,0)}12%{transform:translate(-37px,22px)}25%{transform:translate(29px,-61px)}37%{transform:translate(-73px,-17px)}50%{transform:translate(53px,47px)}62%{transform:translate(-23px,71px)}75%{transform:translate(79px,-31px)}87%{transform:translate(-47px,-67px)}100%{transform:translate(0,0)}}
+.on-dark{position:relative;overflow:hidden}
+.on-dark>.wrap{position:relative;z-index:1}
+.contact-box>*{position:relative;z-index:1}
+.contact-box>.fx{position:absolute;z-index:0}
+.contact-box .fx-spot{background:radial-gradient(circle 520px at 18% 0,rgba(74,124,155,.5),rgba(74,124,155,0) 70%)}
+.contact-box .fx-grid{-webkit-mask-image:radial-gradient(ellipse 70% 80% at 18% 0,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 80% at 18% 0,#000 55%,transparent 100%)}
+/* light version over the hero video */
+.hero .fx{z-index:0}
+.hero .fx-grid{background-image:linear-gradient(to right,rgba(27,54,93,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(27,54,93,.06) 1px,transparent 1px);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 78% 30%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 78% 30%,#000 40%,transparent 100%)}
+.hero .fx-grain{opacity:.55}
+
+/* "Anti Metal Button" (SMAmmar): a metal slab that sweeps across on hover */
+.btn-metal{position:relative;isolation:isolate;overflow:hidden;padding-left:60px}
+.btn-metal:before{content:"";position:absolute;inset:4px;border-radius:7px;z-index:-1;
+  background:linear-gradient(180deg,#5a8cab 0%,#4a7c9b 48%,#3e6c89 100%);box-shadow:inset 0 1px 0 rgba(216,226,233,.45),inset 0 -1px 0 rgba(19,39,67,.25);
+  clip-path:inset(0 calc(100% - 40px) 0 0 round 7px);transition:clip-path 360ms var(--ease)}
+.btn-metal .slab-icon{position:absolute;left:16px;top:50%;margin-top:-8px;width:16px;height:16px;transition:transform 360ms var(--ease)}
+.btn-metal:hover:before,.btn-metal:focus-visible:before{clip-path:inset(0 0 0 0 round 7px)}
+.btn-metal:hover .slab-icon,.btn-metal:focus-visible .slab-icon{transform:translateX(3px)}
+.btn-metal:hover{background:linear-gradient(180deg,var(--cobalt-top),var(--cobalt))}
+
+/* "Glass Video Hero" (Rahil Vahora): frosted secondary button over the film */
+.hero .btn-secondary{background:rgba(255,255,255,.62);border-color:rgba(216,226,233,.9);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(27,54,93,.08)}
+.hero .btn-secondary:hover{background:rgba(255,255,255,.85)}
+
+/* "Feature Grid Spotlight Cards" (Mohammad Shehadeh): pointer spotlight + corner crosshairs */
+.product{position:relative;isolation:isolate}
+.product:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 220ms var(--ease);
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(74,124,155,.32),rgba(74,124,155,0) 70%)}
+.product:hover:before,.product:focus-within:before{opacity:1}
+.product:after{content:"";position:absolute;inset:-5px;pointer-events:none;opacity:.55;transition:opacity 220ms var(--ease);
+  --c:rgba(216,226,233,.9);
+  background:
+    linear-gradient(var(--c),var(--c)) 0 4px/9px 1px no-repeat,linear-gradient(var(--c),var(--c)) 4px 0/1px 9px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 4px/9px 1px no-repeat,linear-gradient(var(--c),var(--c)) calc(100% - 4px) 0/1px 9px no-repeat,
+    linear-gradient(var(--c),var(--c)) 0 calc(100% - 4px)/9px 1px no-repeat,linear-gradient(var(--c),var(--c)) 4px 100%/1px 9px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% calc(100% - 4px)/9px 1px no-repeat,linear-gradient(var(--c),var(--c)) calc(100% - 4px) 100%/1px 9px no-repeat}
+.product:hover:after{opacity:1}
+.product:hover{background:transparent}
+.white{background:var(--surface)}
+.head{display:grid;gap:16px;max-width:44rem;margin-bottom:56px}
+.head h2{margin-top:4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+
+/* Pillars */
+.pillars{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.pillar{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:32px 32px 32px 0;border-bottom:1px solid var(--line)}
+.pillar:nth-child(even){padding-left:32px;border-left:1px solid var(--line)}
+.pillar .icon{width:24px;height:24px;color:var(--accent);margin-top:2px}
+.pillar p{margin:8px 0 12px;color:var(--ink-2);font-size:15px}
+.tags{font-size:13px;color:var(--muted)}
+.tags span+span:before{content:"·";margin:0 8px;color:var(--line-2)}
+
+/* Academy */
+.sticky{position:sticky;top:112px}
+.ticks{list-style:none;margin:32px 0;padding:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;font-size:15px;color:var(--ink-2)}
+.ticks .icon{color:var(--accent-ink);margin-top:3px}
+.courses{border-top:1px solid var(--line-2)}
+.course{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--line-2)}
+.course .num{padding-top:3px}
+.course p{margin:6px 0 12px;font-size:15px;color:var(--ink-2)}
+
+/* Technology (dark) */
+.on-dark{background:var(--navy);color:var(--on-dark)}
+.on-dark h2,.on-dark h3{color:var(--on-dark)}
+.on-dark .body{color:var(--on-dark-2)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-dark);border-left:1px solid var(--line-dark)}
+.product{display:flex;flex-direction:column;gap:8px;min-height:208px;padding:24px;border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);transition:background-color 160ms var(--ease)}
+.product:hover{background:rgba(255,255,255,.03)}
+.product .icon{width:24px;height:24px;color:var(--accent-on-dark);margin-bottom:12px}
+.product-photo{display:block;margin:-8px -8px 12px;border-radius:10px;overflow:hidden;background:var(--screen);box-shadow:0 0 0 1px rgba(216,226,233,.16)}
+.product-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.product p{font-size:14px;color:var(--on-dark-2)}
+.product .link{margin-top:auto;padding-top:16px;color:var(--accent-on-dark)}
+.product .link:hover{color:var(--on-dark)}
+
+/* Local AI for clinics and hospitals */
+.ai-top{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;margin-bottom:80px}
+.ai-shot{position:relative;margin:0;border-radius:16px;overflow:hidden;background:var(--raised);box-shadow:0 12px 32px rgba(27,54,93,.14),0 0 0 1px var(--line)}
+.ai-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.ai-chip{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(19,39,67,.84);color:var(--on-dark);font-size:13px;font-weight:500;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ai-chip .icon{width:16px;height:16px;color:var(--accent-on-dark)}
+.ai-uses{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.ai-uses li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ai-uses .icon{width:22px;height:22px;color:var(--accent);margin-top:2px}
+.ai-uses b{display:block;font-weight:500;font-size:16px;color:var(--ink)}
+.ai-uses span{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+.ai-sub{font-size:18px}
+.ai-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.ai-step img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--raised);box-shadow:0 0 0 1px var(--line)}
+.ai-step .num{display:block;margin:20px 0 6px}
+.ai-step p{margin-top:8px;font-size:15px;color:var(--ink-2)}
+.ai-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.ai-note{display:flex;gap:12px;max-width:40rem;font-size:15px;color:var(--ink-2)}
+.ai-note .icon{color:var(--accent);margin-top:2px}
+
+/* Enquiry: chosen topic and WhatsApp button in the contact panel */
+.enquiry{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--on-dark-2)}
+.enquiry b{font-weight:500;color:var(--on-dark)}
+.enquiry button{height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--line-dark);background:transparent;color:var(--on-dark-3);font-size:13px;cursor:pointer}
+.on-dark .btn-light{background:var(--on-dark);color:var(--ink);border-color:transparent}
+.on-dark .btn-light:hover{background:#ffffff}
+.channels a{color:var(--on-dark);text-decoration:underline;text-decoration-color:var(--line-dark);text-underline-offset:3px}
+.channels .val{font-size:15px;color:var(--on-dark);user-select:all}
+
+/* Partners and talent */
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px}
+.white .box{background:var(--bg)}
+.box p{margin:8px 0 24px;font-size:15px;color:var(--ink-2)}
+.types{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.types li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.types li:nth-child(even){padding-left:16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.steps li{display:grid;gap:4px;padding:12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:500}
+.steps .num{font-size:12px}
+.mt32{margin-top:32px}
+
+/* Contact */
+.contact{padding:0 0 112px;background:var(--surface)}
+.contact-box{border-radius:20px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.contact-box h2{font-size:36px}
+.contact-box .body{margin-top:16px}
+.contact-box .hero-actions{margin-top:32px}
+.channels{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-dark)}
+.channels li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line-dark)}
+.channels .icon{color:var(--accent-on-dark);margin-top:3px}
+.channels b{display:block;font-weight:500;font-size:15px}
+.channels span{font-size:14px;color:var(--on-dark-3)}
+
+/* Footer */
+footer{background:var(--navy-deep);color:var(--on-dark-2);padding:64px 0 32px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.foot-brand{font-family:var(--display);font-weight:600;font-size:17px;color:var(--on-dark)}
+.foot-grid p{margin-top:12px;font-size:14px;max-width:20rem;color:var(--on-dark-3)}
+.foot-col b{display:block;font-size:14px;font-weight:500;color:var(--on-dark);margin-bottom:12px}
+.foot-col a{display:block;font-size:14px;padding:4px 0;color:var(--on-dark-3);transition:color 160ms var(--ease)}
+.foot-col a:hover{color:var(--on-dark)}
+.foot-bottom{display:flex;justify-content:space-between;gap:24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line-dark);font-size:13px;color:var(--on-dark-3)}
+
+/* Responsive */
+@media (max-width:1080px){
+  .links{display:none}
+  .menu-btn{display:inline-flex}
+  .mobile-links.open{display:grid;padding:8px 0 16px;border-top:1px solid var(--line)}
+  .mobile-links a{height:44px;display:flex;align-items:center;font-size:15px;font-weight:500;color:var(--ink-2);border-bottom:1px solid var(--line)}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero-media:after{background:linear-gradient(180deg,rgba(248,250,252,.84) 0%,rgba(248,250,252,.76) 55%,rgba(248,250,252,.5) 100%)}
+  .hero h1{max-width:720px}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .facts-grid{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){padding-left:0;border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:820px){
+  .wrap{width:min(1200px,100% - 40px)}
+  h1{font-size:40px;letter-spacing:-.02em}
+  h2{font-size:30px}
+  .lead{font-size:17px}
+  section{padding:80px 0}
+  .hero{padding:56px 0 72px}
+  .hero h1{margin:16px 0 20px}
+  .split,.contact-box{grid-template-columns:1fr;gap:40px}
+  .sticky{position:static}
+  .pillars{grid-template-columns:1fr}
+  .pillar,.pillar:nth-child(even){padding:24px 0;border-left:0}
+  .ai-top{grid-template-columns:1fr;gap:32px;margin-bottom:56px}
+  .ai-steps{grid-template-columns:1fr;gap:40px}
+  .contact{padding-bottom:80px}
+  .contact-box{padding:32px 24px}
+  .contact-box h2{font-size:28px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid>div:first-child{grid-column:1/-1}
+  .foot-bottom{flex-direction:column;gap:8px}
+  .head{margin-bottom:40px}
+}
+@media (max-width:620px){
+  .nav-right .btn{display:none}
+  .nav-in{gap:12px}
+  .brand{gap:8px}
+  .brand span{font-size:15px}
+  .brand img{height:28px}
+  .panel-body{grid-template-columns:1fr}
+  .stations{display:none}
+  .vital b{font-size:26px}
+  .facts-grid{grid-template-columns:1fr}
+  .fact,.fact+.fact{padding:16px 0;border-left:0}
+  .fact+.fact{border-top:1px solid var(--line)}
+  .products{grid-template-columns:1fr}
+  .product{min-height:0}
+  .product-photo img{aspect-ratio:16/9}
+  .types{grid-template-columns:1fr}
+  .types li:nth-child(even){padding-left:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .hero-actions .btn{flex:1 1 auto}
+  /* finger-sized tap targets (44px) */
+  .lang{padding:2px}
+  .lang button{height:40px;min-width:44px}
+  .menu-btn{width:44px;height:44px}
+  .course .link,.product .link{min-height:44px}
+  .product .link{padding-top:8px}
+  .foot-col a{padding:10px 0}
+  .enquiry button{height:36px}
+  .brand{min-height:44px}
+  .channels .val a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise,.sweep-track,.fx-grain{animation:none}
+  .btn-metal:before,.btn-metal .slab-icon{transition:none}
+  .sweep-track{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="pulse" viewBox="0 0 32 12"><path d="M0 6h11l2-3 2.5 7 3-9 2 5h11.5"/></symbol>
+<symbol id="i-person-standing" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+<symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.050 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+<symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.970 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#home" aria-label="Med-AI Tech Academy, home"><img src="assets/logo-mark@2x.png" alt="" width="38" height="32"><span>Med-AI Tech Academy</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#about" data-en="About" data-id="Tentang">About</a>
+      <a href="#academy" data-en="Academy" data-id="Akademi">Academy</a>
+      <a href="#technology" data-en="Technology" data-id="Teknologi">Technology</a>
+      <a href="#solutions" data-en="AI solutions" data-id="Solusi AI">AI solutions</a>
+      <a href="#partners" data-en="Partnership" data-id="Kemitraan">Partnership</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#contact" data-en="Contact us" data-id="Hubungi kami">Contact us</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileLinks"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="wrap mobile-links" id="mobileLinks" aria-label="Mobile">
+    <a href="#about" data-en="About" data-id="Tentang">About</a>
+    <a href="#academy" data-en="Academy" data-id="Akademi">Academy</a>
+    <a href="#technology" data-en="Technology" data-id="Teknologi">Technology</a>
+    <a href="#solutions" data-en="AI solutions" data-id="Solusi AI">AI solutions</a>
+    <a href="#partners" data-en="Partnership" data-id="Kemitraan">Partnership</a>
+    <a href="#contact" data-en="Contact" data-id="Kontak">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-media" aria-hidden="true">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-loop-poster.jpg" width="1280" height="720">
+      <source src="assets/hero-loop.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="fx" aria-hidden="true"><i class="fx-grid"></i><i class="fx-grain"></i></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pulse rise"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-en="Empowering healthcare through intelligence and innovation" data-id="Mengembangkan kompetensi kesehatan melalui teknologi dan kecerdasan buatan">Empowering healthcare through intelligence and innovation</span></div>
+      <h1 class="rise" data-en="Hands-on medical AI and robotics training for Indonesia’s healthcare teams" data-id="Pelatihan praktik AI medis dan robotika untuk tenaga kesehatan Indonesia">Hands-on medical AI and robotics training for Indonesia’s healthcare teams</h1>
+      <p class="lead rise" data-en="Nurses, technicians and hospital staff learn on real equipment in our training lab and showroom, from AI tools to rehabilitation robotics and care technology." data-id="Perawat, teknisi, dan staf rumah sakit belajar langsung dengan peralatan nyata di laboratorium pelatihan dan showroom kami, dari perangkat AI hingga robotika rehabilitasi dan teknologi perawatan.">Nurses, technicians and hospital staff learn on real equipment in our training lab and showroom, from AI tools to rehabilitation robotics and care technology.</p>
+      <div class="hero-actions rise">
+        <a class="btn btn-primary btn-metal" href="#academy"><svg class="icon slab-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span data-en="Explore the academy" data-id="Jelajahi akademi">Explore the academy</span></a>
+        <button class="btn btn-secondary" type="button" id="filmOpen" aria-haspopup="dialog"><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5Z"/></svg><span data-en="Watch the film" data-id="Tonton filmnya">Watch the film</span></button>
+      </div>
+    </div>
+
+    <figure class="panel rise" style="margin:0" aria-label="Showroom demo route: station 2 of 6, vital signs check on a training mannequin">
+      <div class="panel-head">
+        <div><strong data-en="Hospital of the Future" data-id="Rumah Sakit Masa Depan">Hospital of the Future</strong><span data-en="Showroom demo route" data-id="Rute demo showroom">Showroom demo route</span></div>
+        <span class="num" data-en="Station 2 of 6" data-id="Stasiun 2 dari 6">Station 2 of 6</span>
+      </div>
+      <div class="panel-body">
+        <ol class="stations">
+          <li class="station done"><svg class="icon n" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Registration with AI assistant" data-id="Pendaftaran dengan asisten AI">Registration with AI assistant</span></li>
+          <li class="station now" aria-current="step"><span class="n">2</span><span data-en="Vital signs check" data-id="Pemeriksaan tanda vital">Vital signs check</span></li>
+          <li class="station"><span class="n">3</span><span data-en="AI documentation" data-id="Dokumentasi AI">AI documentation</span></li>
+          <li class="station"><span class="n">4</span><span data-en="Robot supply delivery" data-id="Pengiriman suplai oleh robot">Robot supply delivery</span></li>
+          <li class="station"><span class="n">5</span><span data-en="Rehabilitation demo" data-id="Demo rehabilitasi">Rehabilitation demo</span></li>
+          <li class="station"><span class="n">6</span><span data-en="Admin dashboard" data-id="Dasbor administrasi">Admin dashboard</span></li>
+        </ol>
+        <div class="monitor">
+          <div class="monitor-top"><span data-en="Bed 3 · training mannequin" data-id="Tempat tidur 3 · manekin pelatihan">Bed 3 · training mannequin</span><span>ECG II</span></div>
+          <div class="trace" aria-hidden="true">
+            <svg viewBox="0 0 520 96" preserveAspectRatio="none"><path d="M0 60H40L46 55L52 60H60L63 65L67 14L71 72L75 60H90L98 52L108 60H170L176 55L182 60H190L193 65L197 14L201 72L205 60H220L228 52L238 60H300L306 55L312 60H320L323 65L327 14L331 72L335 60H350L358 52L368 60H430L436 55L442 60H450L453 65L457 14L461 72L465 60H480L488 52L498 60H520"/></svg>
+            <div class="sweep-track"><i></i></div>
+          </div>
+          <div class="vitals">
+            <div class="vital hr"><span data-en="Heart rate" data-id="Denyut jantung">Heart rate</span><b>78</b><small>bpm</small></div>
+            <div class="vital spo2"><span>SpO₂</span><b>98</b><small>%</small></div>
+            <div class="vital"><span data-en="Blood pressure" data-id="Tekanan darah">Blood pressure</span><b>118/76</b><small>mmHg</small></div>
+            <div class="vital"><span data-en="Temperature" data-id="Suhu">Temperature</span><b>36.8</b><small>°C</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-foot"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><div><b data-en="Next station" data-id="Stasiun berikutnya">Next station</b><span data-en="AI documentation: the assistant drafts the nursing note, a nurse reviews it" data-id="Dokumentasi AI: asisten menyusun catatan keperawatan, perawat meninjaunya">AI documentation: the assistant drafts the nursing note, a nurse reviews it</span></div></div>
+    </figure>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap facts-grid">
+    <div class="fact"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse"/></svg><div><strong data-en="Healthcare-led" data-id="Berbasis kesehatan">Healthcare-led</strong><span data-en="Designed around patients and care teams" data-id="Dirancang untuk pasien dan tim perawatan">Designed around patients and care teams</span></div></div>
+    <div class="fact"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg><div><strong data-en="Technology-enabled" data-id="Didukung teknologi">Technology-enabled</strong><span data-en="AI, robotics and medical devices" data-id="AI, robotika, dan perangkat medis">AI, robotics and medical devices</span></div></div>
+    <div class="fact"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><div><strong data-en="Practice-oriented" data-id="Berorientasi praktik">Practice-oriented</strong><span data-en="Demonstrations and hands-on learning" data-id="Demonstrasi dan pembelajaran praktik">Demonstrations and hands-on learning</span></div></div>
+    <div class="fact"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><div><strong data-en="Indonesia-focused" data-id="Berfokus di Indonesia">Indonesia-focused</strong><span data-en="Local collaboration, international outlook" data-id="Kolaborasi lokal, wawasan internasional">Local collaboration, international outlook</span></div></div>
+  </div>
+</div>
+
+<section id="vision">
+  <div class="wrap">
+    <div class="head">
+      <div class="pulse"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-en="Our vision" data-id="Visi kami">Our vision</span></div>
+      <h2 data-en="Care beyond limits" data-id="Perawatan melampaui batas">Care beyond limits</h2>
+      <p class="body" data-en="Technology does not replace human compassion. AI and robotics help healthcare professionals give ageing people more support, independence and dignity." data-id="Teknologi tidak menggantikan kasih sayang manusia. AI dan robotika membantu tenaga kesehatan memberikan dukungan, kemandirian, dan martabat yang lebih baik bagi para lansia.">Technology does not replace human compassion. AI and robotics help healthcare professionals give ageing people more support, independence and dignity.</p>
+    </div>
+    <figure class="vision-film">
+      <!-- Plays in the page language: assets/care-beyond-limits-en.mp4 or assets/care-beyond-limits-id.mp4 -->
+      <video id="visionVideo" controls playsinline preload="none" width="1920" height="1080" poster="assets/care-beyond-limits-poster.jpg" aria-label="Care beyond limits, a short Med-AI Tech Academy film about our care and technology" src="assets/care-beyond-limits-en.mp4"></video>
+      <figcaption class="small" data-en="Concept film about our care and the technology we train on. Scenes are illustrative" data-id="Film konsep tentang perawatan kami dan teknologi yang kami latihkan. Adegan bersifat ilustratif">Concept film about our care and the technology we train on. Scenes are illustrative</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="white" id="about">
+  <div class="wrap">
+    <div class="head">
+      <div class="pulse"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-en="One connected ecosystem" data-id="Satu ekosistem terintegrasi">One connected ecosystem</span></div>
+      <h2 data-en="Training, showroom, AI integration and talent services under one roof" data-id="Pelatihan, showroom, integrasi AI, dan layanan talenta dalam satu atap">Training, showroom, AI integration and talent services under one roof</h2>
+      <p class="body" data-en="Med-AI Tech Academy brings education, product experience, AI integration and workforce development together, helping healthcare organisations understand, adopt and support emerging technologies." data-id="Med-AI Tech Academy menyatukan pendidikan, pengalaman produk, integrasi AI, dan pengembangan tenaga kerja, membantu organisasi kesehatan memahami, mengadopsi, dan mendukung teknologi baru.">Med-AI Tech Academy brings education, product experience, AI integration and workforce development together, helping healthcare organisations understand, adopt and support emerging technologies.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar"><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg><div><h3 data-en="Medical AI Academy" data-id="Akademi AI Medis">Medical AI Academy</h3><p data-en="Practical learning for healthcare professionals, equipment operators and future healthcare technologists." data-id="Pembelajaran praktis bagi tenaga kesehatan, operator peralatan, dan calon teknolog kesehatan.">Practical learning for healthcare professionals, equipment operators and future healthcare technologists.</p><div class="tags"><span data-en="AI literacy" data-id="Literasi AI">AI literacy</span><span data-en="Nursing technology" data-id="Teknologi keperawatan">Nursing technology</span><span data-en="Simulation" data-id="Simulasi">Simulation</span></div></div></article>
+      <article class="pillar"><svg class="icon" aria-hidden="true"><use href="#i-person-standing"/></svg><div><h3 data-en="Robotics and rehabilitation" data-id="Robotika dan rehabilitasi">Robotics and rehabilitation</h3><p data-en="Demonstrations and training around mobility assistance, rehabilitation robotics and service robots." data-id="Demonstrasi dan pelatihan seputar bantuan mobilitas, robot rehabilitasi, dan robot layanan.">Demonstrations and training around mobility assistance, rehabilitation robotics and service robots.</p><div class="tags"><span data-en="Exoskeletons" data-id="Eksoskeleton">Exoskeletons</span><span data-en="Rehab robotics" data-id="Robotika rehabilitasi">Rehab robotics</span><span data-en="Service robots" data-id="Robot layanan">Service robots</span></div></div></article>
+      <article class="pillar"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg><div><h3 data-en="AI Integration Centre" data-id="Pusat Integrasi AI">AI Integration Centre</h3><p data-en="Private AI infrastructure and workflow solutions for healthcare administration and knowledge access." data-id="Infrastruktur AI privat dan solusi alur kerja untuk administrasi kesehatan dan akses pengetahuan.">Private AI infrastructure and workflow solutions for healthcare administration and knowledge access.</p><div class="tags"><span data-en="Local LLM" data-id="LLM lokal">Local LLM</span><span data-en="Private AI" data-id="AI privat">Private AI</span><span data-en="Automation" data-id="Otomatisasi">Automation</span></div></div></article>
+      <article class="pillar"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><div><h3 data-en="Products and talent services" data-id="Produk dan layanan talenta">Products and talent services</h3><p data-en="Product discovery, distribution partnerships, technical support and workforce development." data-id="Penjajakan produk, kemitraan distribusi, dukungan teknis, dan pengembangan tenaga kerja.">Product discovery, distribution partnerships, technical support and workforce development.</p><div class="tags"><span data-en="Distribution" data-id="Distribusi">Distribution</span><span data-en="Technical support" data-id="Dukungan teknis">Technical support</span><span data-en="Talent" data-id="Talenta">Talent</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="academy">
+  <div class="wrap split">
+    <div class="sticky">
+      <div class="head" style="margin-bottom:0">
+        <div class="pulse"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-en="Academy and professional learning" data-id="Akademi dan pembelajaran profesional">Academy and professional learning</span></div>
+        <h2 data-en="Build practical skills on the equipment your teams will use" data-id="Bangun keterampilan praktis dengan peralatan yang akan digunakan tim Anda">Build practical skills on the equipment your teams will use</h2>
+        <p class="body" data-en="Learning pathways are designed around real equipment, guided demonstrations and the needs of healthcare workplaces. Programmes can be tailored with qualified clinical and technical instructors." data-id="Jalur pembelajaran dirancang berdasarkan peralatan nyata, demonstrasi terpandu, dan kebutuhan tempat kerja kesehatan. Program dapat disesuaikan bersama instruktur klinis dan teknis yang berkualifikasi.">Learning pathways are designed around real equipment, guided demonstrations and the needs of healthcare workplaces. Programmes can be tailored with qualified clinical and technical instructors.</p>
+      </div>
+      <ul class="ticks">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Medical AI and smart healthcare fundamentals" data-id="Dasar AI medis dan layanan kesehatan cerdas">Medical AI and smart healthcare fundamentals</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Safe operation and care of relevant medical devices" data-id="Pengoperasian dan perawatan perangkat medis yang relevan secara aman">Safe operation and care of relevant medical devices</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Rehabilitation technology and mobility assistance" data-id="Teknologi rehabilitasi dan bantuan mobilitas">Rehabilitation technology and mobility assistance</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Healthcare AI tools, privacy and responsible use" data-id="Perangkat AI kesehatan, privasi, dan penggunaan yang bertanggung jawab">Healthcare AI tools, privacy and responsible use</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Caregiver skills for families caring at home" data-id="Keterampilan pendamping bagi keluarga yang merawat di rumah">Caregiver skills for families caring at home</span></li>
+      </ul>
+      <a class="btn btn-primary btn-metal" href="#contact"><svg class="icon slab-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span data-en="Enquire about training" data-id="Tanyakan program pelatihan">Enquire about training</span></a>
+    </div>
+    <div class="courses">
+      <article class="course"><span class="num">01</span><div><h3 data-en="Medical AI and smart healthcare" data-id="AI medis dan kesehatan cerdas">Medical AI and smart healthcare</h3><p data-en="AI fundamentals, patient monitoring concepts, digital documentation and responsible AI use." data-id="Dasar AI, konsep pemantauan pasien, dokumentasi digital, dan penggunaan AI yang bertanggung jawab.">AI fundamentals, patient monitoring concepts, digital documentation and responsible AI use.</p><a class="link" href="#contact"><span data-en="Ask about this course" data-id="Tanyakan program ini">Ask about this course</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></article>
+      <article class="course"><span class="num">02</span><div><h3 data-en="Rehabilitation robotics" data-id="Robotika rehabilitasi">Rehabilitation robotics</h3><p data-en="Introduction to exoskeletons, gait-assistance systems and rehabilitation equipment operation." data-id="Pengenalan eksoskeleton, sistem bantuan berjalan, dan pengoperasian alat rehabilitasi.">Introduction to exoskeletons, gait-assistance systems and rehabilitation equipment operation.</p><a class="link" href="#contact"><span data-en="Ask about this course" data-id="Tanyakan program ini">Ask about this course</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></article>
+      <article class="course"><span class="num">03</span><div><h3 data-en="Healthcare robotics operation" data-id="Pengoperasian robotika kesehatan">Healthcare robotics operation</h3><p data-en="Service robot workflows, safe operation, basic troubleshooting and user support." data-id="Alur kerja robot layanan, pengoperasian aman, pemecahan masalah dasar, dan dukungan pengguna.">Service robot workflows, safe operation, basic troubleshooting and user support.</p><a class="link" href="#contact"><span data-en="Ask about this course" data-id="Tanyakan program ini">Ask about this course</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></article>
+      <article class="course"><span class="num">04</span><div><h3 data-en="Biomedical equipment" data-id="Peralatan biomedis">Biomedical equipment</h3><p data-en="Device familiarisation, routine checks, maintenance awareness and technical support." data-id="Pengenalan perangkat, pemeriksaan rutin, pemahaman perawatan, dan dukungan teknis.">Device familiarisation, routine checks, maintenance awareness and technical support.</p><a class="link" href="#contact"><span data-en="Ask about this course" data-id="Tanyakan program ini">Ask about this course</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></article>
+      <article class="course"><span class="num">05</span><div><h3 data-en="Healthcare AI engineering" data-id="Rekayasa AI kesehatan">Healthcare AI engineering</h3><p data-en="Local LLM concepts, private knowledge assistants, workflow automation and data protection." data-id="Konsep LLM lokal, asisten pengetahuan privat, otomatisasi alur kerja, dan perlindungan data.">Local LLM concepts, private knowledge assistants, workflow automation and data protection.</p><a class="link" href="#contact"><span data-en="Ask about this course" data-id="Tanyakan program ini">Ask about this course</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></article>
+      <article class="course"><span class="num">06</span><div><h3 data-en="Healthcare workforce development" data-id="Pengembangan tenaga kerja kesehatan">Healthcare workforce development</h3><p data-en="Technology-enabled support roles for care settings, subject to role-specific qualifications." data-id="Peran pendukung berbasis teknologi untuk layanan perawatan, sesuai kualifikasi masing-masing peran.">Technology-enabled support roles for care settings, subject to role-specific qualifications.</p><a class="link" href="#contact"><span data-en="Ask about this course" data-id="Tanyakan program ini">Ask about this course</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></article>
+      <article class="course"><span class="num">07</span><div><h3 data-en="Family caregiver skills" data-id="Keterampilan pendamping keluarga">Family caregiver skills</h3><p data-en="For family members caring at home: safe transfers and positioning, mobility aids, simple monitoring devices, and when to call a professional." data-id="Untuk anggota keluarga yang merawat di rumah: pemindahan dan pengaturan posisi yang aman, alat bantu mobilitas, alat pemantau sederhana, dan kapan harus menghubungi tenaga profesional.">For family members caring at home: safe transfers and positioning, mobility aids, simple monitoring devices, and when to call a professional.</p><a class="link" href="#contact"><span data-en="Ask about this course" data-id="Tanyakan program ini">Ask about this course</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark" id="technology">
+  <div class="fx" aria-hidden="true"><i class="fx-spot"></i><i class="fx-grid"></i><i class="fx-grain"></i></div>
+  <div class="wrap">
+    <div class="head">
+      <div class="pulse"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-en="Technology experience centre" data-id="Pusat pengalaman teknologi">Technology experience centre</span></div>
+      <h2 data-en="Try the equipment before you deploy it" data-id="Coba peralatannya sebelum Anda menerapkannya">Try the equipment before you deploy it</h2>
+      <p class="body" data-en="A curated demonstration environment for healthcare organisations, learners and technology partners. Product availability, clinical use and local registration are assessed before deployment." data-id="Lingkungan demonstrasi terkurasi bagi organisasi kesehatan, peserta didik, dan mitra teknologi. Ketersediaan produk, penggunaan klinis, dan registrasi lokal dinilai sebelum penerapan.">A curated demonstration environment for healthcare organisations, learners and technology partners. Product availability, clinical use and local registration are assessed before deployment.</p>
+    </div>
+    <div class="products">
+      <article class="product"><picture class="product-photo"><source srcset="assets/equip/01-exoskeleton.webp" type="image/webp"><img src="assets/equip/01-exoskeleton.jpg" width="800" height="600" loading="lazy" decoding="async" alt="A trainer walks beside an older man wearing a lightweight hip-assist exoskeleton in the showroom" data-alt-en="A trainer walks beside an older man wearing a lightweight hip-assist exoskeleton in the showroom" data-alt-id="Seorang pelatih berjalan di samping pria lansia yang memakai eksoskeleton pinggul ringan di showroom"></picture><h3 data-en="Wearable exoskeletons" data-id="Eksoskeleton pakai">Wearable exoskeletons</h3><p data-en="Mobility assistance and human movement support." data-id="Bantuan mobilitas dan dukungan gerakan manusia.">Mobility assistance and human movement support.</p><a class="link" href="#contact"><span data-en="Request a demonstration" data-id="Minta demonstrasi">Request a demonstration</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+      <article class="product"><picture class="product-photo"><source srcset="assets/equip/02-rehab-glove.webp" type="image/webp"><img src="assets/equip/02-rehab-glove.jpg" width="800" height="600" loading="lazy" decoding="async" alt="A physiotherapist fits a soft robotic rehabilitation glove on a patient's hand" data-alt-en="A physiotherapist fits a soft robotic rehabilitation glove on a patient's hand" data-alt-id="Fisioterapis memasang sarung tangan robotik rehabilitasi pada tangan pasien"></picture><h3 data-en="Rehabilitation robotics" data-id="Robotika rehabilitasi">Rehabilitation robotics</h3><p data-en="Robotic-assisted therapy and training systems." data-id="Sistem terapi dan pelatihan berbantuan robot.">Robotic-assisted therapy and training systems.</p><a class="link" href="#contact"><span data-en="Request a demonstration" data-id="Minta demonstrasi">Request a demonstration</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+      <article class="product"><picture class="product-photo"><source srcset="assets/equip/03-service-robot.webp" type="image/webp"><img src="assets/equip/03-service-robot.jpg" width="800" height="600" loading="lazy" decoding="async" alt="A nurse takes a towel from a hospital delivery robot's drawer" data-alt-en="A nurse takes a towel from a hospital delivery robot's drawer" data-alt-id="Perawat mengambil handuk dari laci robot pengantar rumah sakit"></picture><h3 data-en="Hospital service robots" data-id="Robot layanan rumah sakit">Hospital service robots</h3><p data-en="Delivery, logistics and service workflow automation." data-id="Otomatisasi pengiriman, logistik, dan alur layanan.">Delivery, logistics and service workflow automation.</p><a class="link" href="#contact"><span data-en="Request a demonstration" data-id="Minta demonstrasi">Request a demonstration</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+      <article class="product"><picture class="product-photo"><source srcset="assets/equip/04-patient-care.webp" type="image/webp"><img src="assets/equip/04-patient-care.jpg" width="800" height="600" loading="lazy" decoding="async" alt="A caregiver demonstrates a sit-to-stand transfer aid beside a smart nursing bed" data-alt-en="A caregiver demonstrates a sit-to-stand transfer aid beside a smart nursing bed" data-alt-id="Perawat memperagakan alat bantu berdiri di samping tempat tidur perawatan pintar"></picture><h3 data-en="Smart patient care" data-id="Perawatan pasien cerdas">Smart patient care</h3><p data-en="Care beds, transfer aids and monitoring concepts." data-id="Tempat tidur perawatan, alat bantu transfer, dan konsep pemantauan.">Care beds, transfer aids and monitoring concepts.</p><a class="link" href="#contact"><span data-en="Request a demonstration" data-id="Minta demonstrasi">Request a demonstration</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+      <article class="product"><picture class="product-photo"><source srcset="assets/equip/05-diagnostics.webp" type="image/webp"><img src="assets/equip/05-diagnostics.jpg" width="800" height="600" loading="lazy" decoding="async" alt="A nursing student practises portable ultrasound on a training mannequin with an instructor" data-alt-en="A nursing student practises portable ultrasound on a training mannequin with an instructor" data-alt-id="Mahasiswa keperawatan berlatih USG portabel pada manekin bersama instruktur"></picture><h3 data-en="AI diagnostics and monitoring" data-id="Diagnostik dan pemantauan AI">AI diagnostics and monitoring</h3><p data-en="Medical monitoring and assessment technologies." data-id="Teknologi pemantauan dan penilaian medis.">Medical monitoring and assessment technologies.</p><a class="link" href="#contact"><span data-en="Request a demonstration" data-id="Minta demonstrasi">Request a demonstration</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+      <article class="product"><picture class="product-photo"><source srcset="assets/equip/06-simulation.webp" type="image/webp"><img src="assets/equip/06-simulation.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Nursing students practise on a patient-simulation mannequin in the training lab" data-alt-en="Nursing students practise on a patient-simulation mannequin in the training lab" data-alt-id="Mahasiswa keperawatan berlatih pada manekin simulasi pasien di laboratorium"></picture><h3 data-en="Simulation and training devices" data-id="Perangkat simulasi dan pelatihan">Simulation and training devices</h3><p data-en="Mannequins, skills trainers and simulation tools." data-id="Manekin, alat pelatihan keterampilan, dan simulasi.">Mannequins, skills trainers and simulation tools.</p><a class="link" href="#contact"><span data-en="Request a demonstration" data-id="Minta demonstrasi">Request a demonstration</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+      <article class="product"><picture class="product-photo"><source srcset="assets/equip/07-elderly-care.webp" type="image/webp"><img src="assets/equip/07-elderly-care.jpg" width="800" height="600" loading="lazy" decoding="async" alt="A specialist demonstrates the controls of a folding smart power wheelchair" data-alt-en="A specialist demonstrates the controls of a folding smart power wheelchair" data-alt-id="Spesialis memperagakan kontrol kursi roda listrik pintar yang dapat dilipat"></picture><h3 data-en="Elderly care technology" data-id="Teknologi perawatan lansia">Elderly care technology</h3><p data-en="Assistive living, safety and home-care technologies." data-id="Teknologi bantuan hidup, keselamatan, dan perawatan rumah.">Assistive living, safety and home-care technologies.</p><a class="link" href="#contact"><span data-en="Request a demonstration" data-id="Minta demonstrasi">Request a demonstration</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+      <article class="product"><picture class="product-photo"><source srcset="assets/equip/08-wellness.webp" type="image/webp"><img src="assets/equip/08-wellness.jpg" width="800" height="600" loading="lazy" decoding="async" alt="A wellness corner shelf with unlabelled supplement bottles and plants" data-alt-en="A wellness corner shelf with unlabelled supplement bottles and plants" data-alt-id="Rak sudut kebugaran berisi botol suplemen tanpa label dan tanaman"></picture><h3 data-en="Wellness and nutrition" data-id="Kebugaran dan nutrisi">Wellness and nutrition</h3><p data-en="Selected wellness products through compliant local partners." data-id="Produk kesehatan pilihan melalui mitra lokal yang patuh regulasi.">Selected wellness products through compliant local partners.</p><a class="link" href="#contact"><span data-en="Request product information" data-id="Minta informasi produk">Request product information</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="solutions">
+  <div class="wrap">
+    <div class="head">
+      <div class="pulse"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-en="Local AI for clinics and hospitals" data-id="AI lokal untuk klinik dan rumah sakit">Local AI for clinics and hospitals</span></div>
+      <h2 data-en="AI that works inside your hospital, with patient data on your own servers" data-id="AI yang bekerja di dalam rumah sakit Anda, dengan data pasien di server Anda sendiri">AI that works inside your hospital, with patient data on your own servers</h2>
+      <p class="body" data-en="We install a local AI server on your premises and connect it to the documents and daily processes your teams already use. Patient data is not sent to outside cloud services." data-id="Kami memasang server AI lokal di lokasi Anda dan menghubungkannya dengan dokumen serta proses harian yang sudah digunakan tim Anda. Data pasien tidak dikirim ke layanan cloud luar.">We install a local AI server on your premises and connect it to the documents and daily processes your teams already use. Patient data is not sent to outside cloud services.</p>
+    </div>
+    <div class="ai-top">
+      <figure class="ai-shot">
+        <picture><source srcset="assets/ai/ai-doctor.webp" type="image/webp"><img src="assets/ai/ai-doctor.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A doctor dictates after a consultation and a draft note appears on his screen" data-alt-en="A doctor dictates after a consultation and a draft note appears on his screen" data-alt-id="Dokter mendiktekan catatan setelah konsultasi dan draf catatan muncul di layarnya"></picture>
+        <figcaption class="ai-chip"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg><span data-en="Runs on your own server" data-id="Berjalan di server Anda sendiri">Runs on your own server</span></figcaption>
+      </figure>
+      <div>
+        <h3 class="ai-sub" data-en="What your teams use it for" data-id="Kegunaan untuk tim Anda">What your teams use it for</h3>
+        <ul class="ai-uses">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><div><b data-en="Search procedures, manuals and policies" data-id="Cari prosedur, panduan, dan kebijakan">Search procedures, manuals and policies</b><span data-en="Nurses get answers from your own SOPs in seconds" data-id="Perawat mendapat jawaban dari SOP Anda sendiri dalam hitungan detik">Nurses get answers from your own SOPs in seconds</span></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><div><b data-en="Turn doctors’ dictation into notes" data-id="Ubah dikte dokter menjadi catatan">Turn doctors’ dictation into notes</b><span data-en="A draft note for the doctor to review and approve" data-id="Draf catatan untuk ditinjau dan disetujui dokter">A draft note for the doctor to review and approve</span></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><div><b data-en="Draft nursing handovers and reports" data-id="Susun draf serah terima dan laporan keperawatan">Draft nursing handovers and reports</b><span data-en="Prepared from the shift’s records, checked by the nurse" data-id="Disiapkan dari catatan shift, diperiksa oleh perawat">Prepared from the shift’s records, checked by the nurse</span></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><b data-en="Answer patient enquiries and bookings" data-id="Jawab pertanyaan pasien dan janji temu">Answer patient enquiries and bookings</b><span data-en="Administrative questions, appointments and WhatsApp replies" data-id="Pertanyaan administrasi, janji temu, dan balasan WhatsApp">Administrative questions, appointments and WhatsApp replies</span></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-workflow"/></svg><div><b data-en="Build your own workflows" data-id="Bangun alur kerja sendiri">Build your own workflows</b><span data-en="Your team learns to connect AI to its daily processes" data-id="Tim Anda belajar menghubungkan AI dengan proses hariannya">Your team learns to connect AI to its daily processes</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="ai-sub" data-en="How we work with you" data-id="Cara kami bekerja bersama Anda">How we work with you</h3>
+    <ol class="ai-steps">
+      <li class="ai-step"><picture><source srcset="assets/ai/ai-server.webp" type="image/webp"><img src="assets/ai/ai-server.jpg" width="960" height="540" loading="lazy" decoding="async" alt="An IT engineer sets up a compact AI server with a hospital administrator" data-alt-en="An IT engineer sets up a compact AI server with a hospital administrator" data-alt-id="Teknisi IT memasang server AI ringkas bersama administrator rumah sakit"></picture><span class="num">01</span><h3 data-en="Install the local AI server" data-id="Pasang server AI lokal">Install the local AI server</h3><p data-en="We size and set up the server, AI models and access control on your premises." data-id="Kami menentukan spesifikasi serta memasang server, model AI, dan kontrol akses di lokasi Anda.">We size and set up the server, AI models and access control on your premises.</p></li>
+      <li class="ai-step"><picture><source srcset="assets/ai/ai-nurse.webp" type="image/webp"><img src="assets/ai/ai-nurse.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A nurse asks the hospital AI assistant a question at the nurses’ station" data-alt-en="A nurse asks the hospital AI assistant a question at the nurses’ station" data-alt-id="Perawat bertanya kepada asisten AI rumah sakit di nurse station"></picture><span class="num">02</span><h3 data-en="Connect your documents and processes" data-id="Hubungkan dokumen dan proses Anda">Connect your documents and processes</h3><p data-en="SOPs, manuals and forms become searchable, and routine paperwork gets AI drafts." data-id="SOP, panduan, dan formulir menjadi mudah dicari, dan dokumen rutin dibantu draf AI.">SOPs, manuals and forms become searchable, and routine paperwork gets AI drafts.</p></li>
+      <li class="ai-step"><picture><source srcset="assets/ai/ai-workshop.webp" type="image/webp"><img src="assets/ai/ai-workshop.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Nurses, a doctor and hospital IT map a workflow with a trainer" data-alt-en="Nurses, a doctor and hospital IT map a workflow with a trainer" data-alt-id="Perawat, dokter, dan tim IT rumah sakit memetakan alur kerja bersama pelatih"></picture><span class="num">03</span><h3 data-en="Train your nurses, doctors and IT team" data-id="Latih perawat, dokter, dan tim IT Anda">Train your nurses, doctors and IT team</h3><p data-en="Hands-on workshops so your own staff can build, improve and support their workflows." data-id="Lokakarya praktik agar staf Anda sendiri dapat membangun, menyempurnakan, dan mendukung alur kerjanya.">Hands-on workshops so your own staff can build, improve and support their workflows.</p></li>
+    </ol>
+    <div class="ai-foot">
+      <p class="ai-note"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><span data-en="AI drafts and searches. Doctors and nurses review every output and make every clinical decision." data-id="AI menyusun draf dan mencari informasi. Dokter dan perawat meninjau setiap hasil dan mengambil setiap keputusan klinis.">AI drafts and searches. Doctors and nurses review every output and make every clinical decision.</span></p>
+      <a class="btn btn-primary btn-metal" href="#contact" data-topic-en="Local AI for our hospital or clinic" data-topic-id="AI lokal untuk rumah sakit atau klinik kami"><svg class="icon slab-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span data-en="Ask about local AI" data-id="Tanyakan AI lokal">Ask about local AI</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap split">
+    <div>
+      <div class="head" style="margin-bottom:32px">
+        <div class="pulse"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-en="Partnership and collaboration" data-id="Kemitraan dan kolaborasi">Partnership and collaboration</span></div>
+        <h2 data-en="Building capability together with Indonesia’s healthcare community" data-id="Membangun kompetensi bersama komunitas kesehatan Indonesia">Building capability together with Indonesia’s healthcare community</h2>
+        <p class="body" data-en="We aim to collaborate with local education partners, healthcare providers, professional instructors, distributors and technology manufacturers to develop relevant programmes and responsible technology adoption." data-id="Kami berupaya berkolaborasi dengan mitra pendidikan lokal, penyedia layanan kesehatan, instruktur profesional, distributor, dan produsen teknologi untuk mengembangkan program yang relevan serta adopsi teknologi yang bertanggung jawab.">We aim to collaborate with local education partners, healthcare providers, professional instructors, distributors and technology manufacturers to develop relevant programmes and responsible technology adoption.</p>
+      </div>
+      <a class="btn btn-primary btn-metal" href="#contact"><svg class="icon slab-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span data-en="Become a partner" data-id="Jadilah mitra">Become a partner</span></a>
+    </div>
+    <div class="box">
+      <h3 data-en="An ecosystem built on collaboration" data-id="Ekosistem yang dibangun melalui kolaborasi">An ecosystem built on collaboration</h3>
+      <p data-en="The Indonesian academy partner leads local education coordination and market relevance. Med-AI’s wider ecosystem connects learning with technology demonstrations, integration and workforce pathways." data-id="Mitra akademi Indonesia memimpin koordinasi pendidikan lokal dan relevansi pasar. Ekosistem Med-AI menghubungkan pembelajaran dengan demonstrasi teknologi, integrasi, dan jalur pengembangan tenaga kerja.">The Indonesian academy partner leads local education coordination and market relevance. Med-AI’s wider ecosystem connects learning with technology demonstrations, integration and workforce pathways.</p>
+      <ul class="types">
+        <li data-en="Education partners" data-id="Mitra pendidikan">Education partners</li>
+        <li data-en="Hospitals and clinics" data-id="Rumah sakit dan klinik">Hospitals and clinics</li>
+        <li data-en="Distributors" data-id="Distributor">Distributors</li>
+        <li data-en="Technology manufacturers" data-id="Produsen teknologi">Technology manufacturers</li>
+        <li data-en="Clinical instructors" data-id="Instruktur klinis">Clinical instructors</li>
+        <li data-en="Rehabilitation centres" data-id="Pusat rehabilitasi">Rehabilitation centres</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="talent">
+  <div class="wrap split">
+    <div>
+      <div class="head" style="margin-bottom:0">
+        <div class="pulse"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-en="Talent and workforce development" data-id="Pengembangan talenta dan tenaga kerja">Talent and workforce development</span></div>
+        <h2 data-en="Develop people who can support technology-enabled care" data-id="Kembangkan tenaga kerja yang mampu mendukung layanan berbasis teknologi">Develop people who can support technology-enabled care</h2>
+        <p class="body" data-en="Create pathways for healthcare support personnel, equipment operators and technical service talent. Role design, placement and supervision will follow Indonesian employment and professional requirements." data-id="Ciptakan jalur bagi tenaga pendukung kesehatan, operator peralatan, dan tenaga layanan teknis. Perancangan peran, penempatan, dan supervisi mengikuti persyaratan ketenagakerjaan dan profesi di Indonesia.">Create pathways for healthcare support personnel, equipment operators and technical service talent. Role design, placement and supervision will follow Indonesian employment and professional requirements.</p>
+      </div>
+      <ul class="ticks">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Healthcare technology operator pathways" data-id="Jalur operator teknologi kesehatan">Healthcare technology operator pathways</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Biomedical equipment support skills" data-id="Keterampilan dukungan peralatan biomedis">Biomedical equipment support skills</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Elderly-care technology familiarisation" data-id="Pengenalan teknologi perawatan lansia">Elderly-care technology familiarisation</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Employer-linked training and workforce partnerships" data-id="Pelatihan terkait pemberi kerja dan kemitraan tenaga kerja">Employer-linked training and workforce partnerships</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 data-en="From learning to application" data-id="Dari pembelajaran ke penerapan">From learning to application</h3>
+      <p data-en="A connected pathway: learn the fundamentals, practise with equipment, demonstrate competence within the approved scope, then connect with employers and service partners." data-id="Jalur terhubung: pelajari dasar, berlatih dengan peralatan, tunjukkan kompetensi sesuai ruang lingkup yang disetujui, lalu terhubung dengan pemberi kerja dan mitra layanan.">A connected pathway: learn the fundamentals, practise with equipment, demonstrate competence within the approved scope, then connect with employers and service partners.</p>
+      <ol class="steps">
+        <li><span class="num">01</span><span data-en="Learn" data-id="Belajar">Learn</span></li>
+        <li><span class="num">02</span><span data-en="Practise" data-id="Berlatih">Practise</span></li>
+        <li><span class="num">03</span><span data-en="Demonstrate" data-id="Menunjukkan">Demonstrate</span></li>
+        <li><span class="num">04</span><span data-en="Connect" data-id="Terhubung">Connect</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-box on-dark">
+      <div class="fx" aria-hidden="true"><i class="fx-spot"></i><i class="fx-grid"></i><i class="fx-grain"></i></div>
+      <div>
+        <div class="pulse"><svg aria-hidden="true"><use href="#pulse"/></svg><span data-en="Contact and registration" data-id="Kontak dan pendaftaran">Contact and registration</span></div>
+        <h2 class="mt32" data-en="Book a showroom visit or ask about training" data-id="Jadwalkan kunjungan showroom atau tanyakan program pelatihan">Book a showroom visit or ask about training</h2>
+        <p class="body" data-en="Talk to us about training, product demonstrations, AI integration or institutional partnerships." data-id="Hubungi kami untuk pelatihan, demonstrasi produk, integrasi AI, atau kemitraan institusi.">Talk to us about training, product demonstrations, AI integration or institutional partnerships.</p>
+        <p class="enquiry" id="enquiry" hidden><span data-en="Your enquiry:" data-id="Pertanyaan Anda:">Your enquiry:</span> <b id="enquiryTopic"></b><button type="button" id="enquiryClear"><span data-en="Change" data-id="Ubah">Change</span></button></p>
+        <div class="hero-actions">
+          <a class="btn btn-light" id="waBtn" href="#contact" target="_blank" rel="noopener" hidden><svg class="icon sm" aria-hidden="true"><use href="#i-message-circle"/></svg><span data-en="Chat on WhatsApp" data-id="Chat di WhatsApp">Chat on WhatsApp</span></a>
+          <a class="btn btn-secondary" href="#partners" data-en="Explore partnership" data-id="Jelajahi kemitraan">Explore partnership</a>
+        </div>
+      </div>
+      <!-- Contact details are filled in from CONTACT at the top of the script below. -->
+      <ul class="channels">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg><div><b>WhatsApp</b><span id="waText" data-en="Number to be added" data-id="Nomor akan ditambahkan">Number to be added</span></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><div><b>Email</b><span id="mailText" data-en="Address to be added" data-id="Alamat akan ditambahkan">Address to be added</span></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><div><b data-en="Showroom" data-id="Showroom">Showroom</b><span id="placeText" data-en="City to be confirmed" data-id="Kota akan dikonfirmasi">City to be confirmed</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand">Med-AI Tech Academy</div><p data-en="Healthcare technology and AI innovation centre. Connecting education, technology and talent for Indonesia’s healthcare ecosystem." data-id="Pusat inovasi teknologi kesehatan dan AI. Menghubungkan pendidikan, teknologi, dan talenta untuk ekosistem kesehatan Indonesia.">Healthcare technology and AI innovation centre. Connecting education, technology and talent for Indonesia’s healthcare ecosystem.</p></div>
+      <div class="foot-col"><b data-en="Explore" data-id="Jelajahi">Explore</b><a href="#about" data-en="About" data-id="Tentang">About</a><a href="#academy" data-en="Academy" data-id="Akademi">Academy</a><a href="#technology" data-en="Technology" data-id="Teknologi">Technology</a></div>
+      <div class="foot-col"><b data-en="Solutions" data-id="Solusi">Solutions</b><a href="#solutions" data-en="AI integration" data-id="Integrasi AI">AI integration</a><a href="#talent" data-en="Talent development" data-id="Pengembangan talenta">Talent development</a><a href="#partners" data-en="Partnerships" data-id="Kemitraan">Partnerships</a></div>
+      <div class="foot-col"><b data-en="Contact" data-id="Kontak">Contact</b><a href="#contact" data-en="Enquiries" data-id="Pertanyaan">Enquiries</a><a href="#contact" data-en="Course registration" data-id="Pendaftaran kursus">Course registration</a><a href="#contact" data-en="Product demonstration" data-id="Demonstrasi produk">Product demonstration</a></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year"></span> Med-AI Tech Academy</span><span data-en="Training scope and product availability are subject to local approvals and applicable regulations" data-id="Ruang lingkup pelatihan dan ketersediaan produk tunduk pada persetujuan lokal dan peraturan yang berlaku">Training scope and product availability are subject to local approvals and applicable regulations</span></div>
+  </div>
+</footer>
+
+<dialog class="film-dialog" id="filmDialog" aria-label="Skilled hands, smarter care: a 3-minute introduction to Med-AI Tech Academy">
+  <!-- The film plays in the page language: assets/medai-intro-en.mp4 or assets/medai-intro-id.mp4 -->
+  <video id="filmVideo" controls playsinline preload="none" width="1280" height="720" poster="assets/medai-intro-poster.jpg"></video>
+  <div class="film-bar">
+    <span><b data-en="Skilled hands, smarter care" data-id="Tangan terampil, perawatan lebih cerdas">Skilled hands, smarter care</b><span data-en="Concept film. Scenes are illustrative" data-id="Film konsep. Adegan bersifat ilustratif">Concept film. Scenes are illustrative</span></span>
+    <button class="film-close" type="button" id="filmClose" data-en="Close" data-id="Tutup">Close</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var buttons=document.querySelectorAll('[data-lang]');
+  function setLang(lang){
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.dataset[lang]||el.dataset.en});
+    document.querySelectorAll('[data-alt-en]').forEach(function(el){el.alt=lang==='id'?el.dataset.altId:el.dataset.altEn});
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});
+    var vv=document.getElementById('visionVideo');
+    if(vv&&vv.paused){var want='assets/care-beyond-limits-'+(lang==='id'?'id':'en')+'.mp4';if(vv.getAttribute('src')!==want){vv.setAttribute('src',want)}}
+    try{localStorage.setItem('medai-lang',lang)}catch(e){}
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+  try{var saved=localStorage.getItem('medai-lang');if(saved==='id')setLang('id')}catch(e){}
+  var menuBtn=document.getElementById('menuBtn'),menu=document.getElementById('mobileLinks');
+  menuBtn.addEventListener('click',function(){var open=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')})});
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // ===== Contact details: fill these in before going live =====
+  // whatsapp: international format, digits only, e.g. '6281234567890' (62 = Indonesia, no leading 0)
+  var CONTACT={whatsapp:'', email:'', showroom:{en:'', id:''}};
+
+  // Enquiries: every "Ask about this course", "Request a demonstration" and contact button
+  // opens WhatsApp with a ready-written message about that topic. Until a number is set,
+  // the buttons scroll to the contact panel and show the chosen topic there.
+  var MSG={
+    en:{course:'Hello Med-AI Tech Academy, I would like to ask about the course: ',
+        demo:'Hello Med-AI Tech Academy, I would like to request a demonstration of: ',
+        info:'Hello Med-AI Tech Academy, I would like product information about: ',
+        topic:'Hello Med-AI Tech Academy, I would like to ask about: ',
+        general:'Hello Med-AI Tech Academy, I would like to ask about your training and showroom.'},
+    id:{course:'Halo Med-AI Tech Academy, saya ingin bertanya tentang program: ',
+        demo:'Halo Med-AI Tech Academy, saya ingin meminta demonstrasi: ',
+        info:'Halo Med-AI Tech Academy, saya ingin informasi produk tentang: ',
+        topic:'Halo Med-AI Tech Academy, saya ingin bertanya tentang: ',
+        general:'Halo Med-AI Tech Academy, saya ingin bertanya tentang pelatihan dan showroom Anda.'}
+  };
+  function curLang(){return document.documentElement.lang==='id'?'id':'en'}
+  var chosen=null; // {kind, el (heading that names the topic) or topic {en,id}}
+  function topicText(c){if(!c)return '';if(c.el)return c.el.textContent.trim();return c.topic[curLang()]}
+  function message(c){var m=MSG[curLang()];return c?m[c.kind]+topicText(c):m.general}
+  function waUrl(c){return 'https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent(message(c))}
+  function topicFor(a){
+    var card=a.closest('.course,.product');
+    if(card){var h=card.querySelector('h3');var kind=card.classList.contains('course')?'course':(/^Request product/.test(a.querySelector('[data-en]')?a.querySelector('[data-en]').dataset.en:'')?'info':'demo');return {kind:kind,el:h}}
+    if(a.dataset.topicEn)return {kind:'topic',topic:{en:a.dataset.topicEn,id:a.dataset.topicId||a.dataset.topicEn}};
+    return null;
+  }
+  var enquiry=document.getElementById('enquiry'),enquiryTopic=document.getElementById('enquiryTopic'),waBtn=document.getElementById('waBtn');
+  function renderContact(){
+    enquiry.hidden=!chosen;
+    enquiryTopic.textContent=topicText(chosen);
+    if(CONTACT.whatsapp){waBtn.hidden=false;waBtn.href=waUrl(chosen)}
+  }
+  document.querySelectorAll('a[href="#contact"]').forEach(function(a){
+    if(a===waBtn)return;
+    a.addEventListener('click',function(e){
+      chosen=topicFor(a);
+      if(CONTACT.whatsapp){
+        e.preventDefault();
+        var w=window.open(waUrl(chosen),'_blank','noopener');
+        if(!w)location.href=waUrl(chosen);
+      }
+      renderContact();
+    });
+  });
+  document.getElementById('enquiryClear').addEventListener('click',function(){chosen=null;renderContact()});
+  buttons.forEach(function(b){b.addEventListener('click',renderContact)});
+  // Show the real contact details once they are filled in
+  function fill(id,value,href){
+    var el=document.getElementById(id);if(!value||!el)return;
+    el.removeAttribute('data-en');el.removeAttribute('data-id');el.className='val';
+    if(href){el.textContent='';var l=document.createElement('a');l.href=href;l.textContent=value;l.target='_blank';l.rel='noopener';el.appendChild(l)}else{el.textContent=value}
+  }
+  if(CONTACT.whatsapp)fill('waText','+'+CONTACT.whatsapp,'https://wa.me/'+CONTACT.whatsapp);
+  if(CONTACT.email)fill('mailText',CONTACT.email,'mailto:'+CONTACT.email);
+  if(CONTACT.showroom.en){var pt=document.getElementById('placeText');pt.dataset.en=CONTACT.showroom.en;pt.dataset.id=CONTACT.showroom.id||CONTACT.showroom.en;pt.textContent=pt.dataset[curLang()];pt.className='val'}
+  renderContact();
+  // Film grain tile for the Noise effect11 layers: drawn once, then moved with CSS (cheap)
+  try{
+    var S=192,cv=document.createElement('canvas');cv.width=cv.height=S;
+    var cx=cv.getContext('2d'),img=cx.createImageData(S,S),d=img.data;
+    for(var i=0;i<d.length;i+=4){var v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=16}
+    cx.putImageData(img,0,0);
+    document.documentElement.style.setProperty('--noise','url('+cv.toDataURL('image/png')+')');
+  }catch(e){}
+  // Spotlight that follows the pointer on the equipment cards
+  if(window.matchMedia('(hover: hover)').matches){
+    document.querySelectorAll('.product').forEach(function(card){
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect();
+        card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        card.style.setProperty('--my',(e.clientY-r.top)+'px');
+      });
+    });
+  }
+  // Hero background film: stays a still image for reduced motion or data saver
+  var hv=document.getElementById('heroVideo');
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+  if(calm){hv.removeAttribute('autoplay');hv.pause();hv.preload='none'}
+  else{var p=hv.play();if(p&&p.catch)p.catch(function(){})}
+  // Full film with sound in a dialog
+  var dlg=document.getElementById('filmDialog'),fv=document.getElementById('filmVideo');
+  document.getElementById('filmOpen').addEventListener('click',function(){
+    var want='assets/medai-intro-'+(document.documentElement.lang==='id'?'id':'en')+'.mp4';
+    if(fv.getAttribute('src')!==want){fv.setAttribute('src',want);fv.load()}
+    if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')}
+    var q=fv.play();if(q&&q.catch)q.catch(function(){});
+  });
+  // Stop the film first, then close: works even where the dialog "close" event is late or missing
+  function closeFilm(){fv.pause();if(dlg.open){dlg.close?dlg.close():dlg.removeAttribute('open')}}
+  document.getElementById('filmClose').addEventListener('click',closeFilm);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)closeFilm()});
+  dlg.addEventListener('cancel',function(){fv.pause()});
+  dlg.addEventListener('close',function(){fv.pause()});
+})();
+</script>
+</body>
+</html>
