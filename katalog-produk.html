@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Browser safety policy: only this site's own files, Google Fonts and the optional Google Sheets form endpoint may load. Add a host here if the page ever needs another outside service. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<!-- Temporary GitHub Pages site: keep it out of search results. Remove this line on the real domain. -->
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1b365d">
 <title>Katalog Produk Mobilitas | Med-AI Tech Academy</title>
 <meta name="description" content="Katalog awal alat bantu mobilitas untuk lansia dan pasien yang sedang kami evaluasi untuk Indonesia. Daftarkan minat Anda untuk spesifikasi, harga dan jadwal demo.">
@@ -122,6 +126,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .result.show{display:grid}
 .result pre{margin:0;white-space:pre-wrap;font-family:var(--text);font-size:14px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:260px;overflow:auto}
 .result-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Privacy notice */
+.privacy{padding:64px 0;border-bottom:1px solid var(--line)}
+.privacy .wrap{display:grid;gap:20px;max-width:780px}
+.privacy dl{margin:0;display:grid;gap:16px}
+.privacy dt{font-family:var(--display);font-weight:600;font-size:16px;color:var(--ink)}
+.privacy dd{margin:4px 0 0;font-size:15px;color:var(--ink-2)}
+.privacy details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px}
+.privacy summary{cursor:pointer;font-weight:500;color:var(--ink)}
+.privacy details[open] summary{margin-bottom:14px}
+.consent a{color:var(--accent-ink)}
 
 /* Footer */
 footer{padding:40px 0 56px}
@@ -363,7 +378,7 @@ footer .wrap{display:grid;gap:10px}
           <div class="field"><label for="catatan">Catatan</label><textarea id="catatan" name="catatan" placeholder="Contoh: untuk pasien pasca stroke di bangsal rehabilitasi"></textarea></div>
         </fieldset>
 
-        <label class="consent"><input type="checkbox" id="setuju" required><span>Saya setuju data ini digunakan oleh Med-AI Tech Academy untuk menghubungi saya terkait produk di atas, sesuai Undang-Undang Pelindungan Data Pribadi. <span class="req">*</span></span></label>
+        <label class="consent"><input type="checkbox" id="setuju" required><span>Saya setuju data ini digunakan oleh Med-AI Tech Academy untuk menghubungi saya terkait produk di atas, sesuai Undang-Undang Pelindungan Data Pribadi (<a href="#privasi">baca pemberitahuan privasi</a>). <span class="req">*</span></span></label>
 
         <p class="err-msg" id="errMsg" role="alert"></p>
         <div><button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>Kirim via WhatsApp</button></div>
@@ -379,12 +394,44 @@ footer .wrap{display:grid;gap:10px}
       </form>
     </div>
   </section>
+  <section class="privacy" id="privasi" aria-labelledby="privasi-title">
+    <div class="wrap">
+      <span class="kicker">Pelindungan data pribadi</span>
+      <h2 id="privasi-title">Pemberitahuan privasi</h2>
+      <p class="small">Pemberitahuan ini menjelaskan bagaimana kami menggunakan data yang Anda isi di formulir minat, sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p>
+      <dl>
+          <div><dt>Siapa kami</dt><dd>Med-AI Tech Academy adalah pengendali data untuk formulir ini. Hubungi kami melalui nomor WhatsApp atau email yang tercantum di halaman utama.</dd></div>
+          <div><dt>Data yang dikumpulkan</dt><dd>Nama, jabatan, nama dan jenis institusi, kota, nomor WhatsApp, email (opsional), produk yang diminati, kebutuhan, dan catatan Anda.</dd></div>
+          <div><dt>Tujuan</dt><dd>Menghubungi Anda tentang produk yang Anda pilih: spesifikasi, harga, jadwal demo, dan pelatihan. Kami tidak menjual data Anda dan tidak membagikannya untuk iklan pihak lain.</dd></div>
+          <div><dt>Dasar pemrosesan</dt><dd>Persetujuan Anda melalui kotak centang pada formulir. Anda dapat menarik persetujuan kapan saja.</dd></div>
+          <div><dt>Cara data dikirim</dt><dd>Halaman ini tidak menyimpan data Anda. Saat Anda menekan “Kirim via WhatsApp”, pesan Anda dikirim melalui WhatsApp (layanan Meta) ke tim kami. Data juga dapat dicatat di spreadsheet internal tim kami (Google Sheets) agar permintaan Anda tidak terlewat.</dd></div>
+          <div><dt>Lama penyimpanan</dt><dd>Paling lama 12 bulan sejak kontak terakhir, atau lebih cepat jika Anda meminta penghapusan.</dd></div>
+          <div><dt>Hak Anda</dt><dd>Anda dapat meminta akses, perbaikan, atau penghapusan data Anda, dan menarik persetujuan, dengan menghubungi kami melalui WhatsApp atau email yang tercantum.</dd></div>
+          <div><dt>Keamanan</dt><dd>Hanya anggota tim yang menangani permintaan Anda yang dapat mengakses data tersebut.</dd></div>
+      </dl>
+      <details lang="en">
+        <summary>Privacy notice in English</summary>
+        <dl>
+          <div><dt>Who we are</dt><dd>Med-AI Tech Academy is the data controller for this form. Contact us through the WhatsApp number or email shown on the main page.</dd></div>
+          <div><dt>What we collect</dt><dd>Your name, job title, institution and its type, city, WhatsApp number, email (optional), the products you are interested in, your needs and notes.</dd></div>
+          <div><dt>Why</dt><dd>To contact you about the products you chose: specifications, prices, demonstrations and training. We do not sell your data or share it for other companies’ advertising.</dd></div>
+          <div><dt>Legal basis</dt><dd>Your consent, given with the checkbox on the form. You can withdraw it at any time.</dd></div>
+          <div><dt>How it is sent</dt><dd>This page does not store your data. When you press “Kirim via WhatsApp”, your message goes through WhatsApp (a Meta service) to our team. It may also be recorded in our team’s internal spreadsheet (Google Sheets) so your request is not missed.</dd></div>
+          <div><dt>How long we keep it</dt><dd>Up to 12 months after our last contact, or sooner if you ask us to delete it.</dd></div>
+          <div><dt>Your rights</dt><dd>You can ask to see, correct or delete your data, and withdraw your consent, by contacting us through the WhatsApp number or email shown.</dd></div>
+          <div><dt>Security</dt><dd>Only the team members handling your request can access it.</dd></div>
+        </dl>
+      </details>
+      <p class="small">Terakhir diperbarui: 30 November 2026</p>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="" width="28" height="28">Med-AI Tech Academy</a>
     <p class="small">Informasi di halaman ini bersifat awal untuk mengukur minat. Produk belum tersedia untuk dijual di Indonesia, dan tidak ada klaim terapi atau pengobatan. Spesifikasi, harga dan izin edar dikonfirmasi bersama pemasok sebelum penawaran resmi.</p>
+    <p class="small"><a href="#privasi">Pemberitahuan privasi</a></p>
   </div>
 </footer>
 
