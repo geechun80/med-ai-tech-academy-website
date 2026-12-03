@@ -4,7 +4,8 @@ Bilingual (English / Bahasa Indonesia) website for Med-AI Tech Academy: hands-on
 robotics and rehabilitation technology training in Indonesia, with a technology showroom,
 local AI for clinics and hospitals, and workforce development.
 
-Live site: https://geechun80.github.io/med-ai-tech-academy-website/
+Live site: https://med-aitech.com/ (Biznet GioCloud NEO Web Hosting; the GitHub Pages copy at
+https://geechun80.github.io/med-ai-tech-academy-website/ was the temporary preview)
 
 Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser, or host the
 folder on any static web host (GitHub Pages, Netlify, Hostinger, etc.).
@@ -39,8 +40,9 @@ Every course and product button opens WhatsApp with a ready-written message abou
 On phones, a bar at the bottom of the screen offers "Programmes" and "Chat on WhatsApp"
 (landing page) or shows how many products are picked with "Daftarkan minat" (catalogue).
 
-## When moving to the real domain
+## Hosting
 
-1. Remove the `<meta name="robots" content="noindex, nofollow">` line from both pages.
-2. Change `og:image`, `og:url` and the canonical link in both pages to the new domain,
-   e.g. `https://www.your-domain.id/assets/og-image.jpg`.
+The site runs on Biznet GioCloud NEO Web Hosting (cPanel). DNS is in Biznet NEO DNS:
+A records for `med-aitech.com` and `www` point to the hosting server. To update the live site,
+upload the changed files to `public_html` in cPanel File Manager. `og:image`, `og:url` and the
+canonical links use full `https://med-aitech.com/` addresses; keep them that way.
