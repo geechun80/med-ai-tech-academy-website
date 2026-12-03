@@ -42,7 +42,21 @@ On phones, a bar at the bottom of the screen offers "Programmes" and "Chat on Wh
 
 ## Hosting
 
-The site runs on Biznet GioCloud NEO Web Hosting (cPanel). DNS is in Biznet NEO DNS:
-A records for `med-aitech.com` and `www` point to the hosting server. To update the live site,
-upload the changed files to `public_html` in cPanel File Manager. `og:image`, `og:url` and the
-canonical links use full `https://med-aitech.com/` addresses; keep them that way.
+Live at https://med-aitech.com on Biznet GioCloud NEO Web Hosting (cPanel, server
+`web5-cpn.neohosting.id`, site IP `103.125.180.19`). DNS is in Biznet NEO DNS: an A record for
+`@` → `103.125.180.19`, and `www` is a CNAME to `med-aitech.com`. AutoSSL (Let's Encrypt) renews
+the certificate automatically.
+
+### Updating the live site
+
+cPanel pulls this GitHub repo (Git Version Control, repository
+`/home/medaitep/repositories/med-ai-tech-academy-website`) and copies the site into
+`public_html` using `.cpanel.yml`.
+
+1. Commit and push to `main` on GitHub.
+2. In cPanel → Git Version Control → Manage → Pull or Deploy: click **Update from Remote**,
+   then **Deploy HEAD Commit**.
+
+`.htaccess` forces https and the address without www, adds safety headers and blocks folder
+listings. `og:image`, `og:url` and the canonical links use full `https://med-aitech.com/`
+addresses; keep them that way.
