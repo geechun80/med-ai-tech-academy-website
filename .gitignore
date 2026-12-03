@@ -20,3 +20,4 @@
 #   unslop/  review screenshots
 #   med_ai_tech_academy_landing_page.html  the first version
 !/.htaccess
+!/.cpanel.yml

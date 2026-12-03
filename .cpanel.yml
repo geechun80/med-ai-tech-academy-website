@@ -1,0 +1,7 @@
+---
+# cPanel Git deployment: copies the website into public_html on Biznet NEO Web Hosting.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/medaitep/public_html/
+    - /bin/cp -f index.html katalog-produk.html $DEPLOYPATH
+    - /bin/cp -Rf assets $DEPLOYPATH
