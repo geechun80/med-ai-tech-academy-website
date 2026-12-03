@@ -407,15 +407,21 @@ footer{background:var(--navy-deep);color:var(--on-dark-2);padding:64px 0 32px}
   .product .link{padding-top:8px}
   .foot-col a{padding:10px 0}
   .enquiry button{height:44px}
-  .mbar{position:fixed;z-index:30;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:18px;background:rgba(248,250,252,.94);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(216,226,233,.95);box-shadow:0 12px 32px rgba(27,54,93,.20),0 2px 8px rgba(27,54,93,.10),inset 0 1px 0 rgba(255,255,255,.9);transform:translateY(calc(100% + 28px));visibility:hidden;transition:transform 280ms var(--ease),visibility 0s linear 280ms;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
+  .mbar{position:fixed;z-index:30;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:18px;background:rgba(248,250,252,.94);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(216,226,233,.95);box-shadow:0 12px 32px rgba(27,54,93,.20),0 2px 8px rgba(27,54,93,.10),inset 0 1px 0 rgba(255,255,255,.9);transform:translateY(calc(100% + 28px));visibility:hidden;transition:transform 280ms var(--ease),visibility 0s linear 280ms;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.45fr);gap:4px}
   .mbar.show{transform:none;visibility:visible;transition:transform 280ms var(--ease),visibility 0s}
-  .mbar .btn{width:100%;min-width:0;height:46px;padding:0 12px;border-radius:10px;font-size:15px;white-space:normal;line-height:1.15;text-align:center}
+  .mbar .btn{width:100%;min-width:0;height:50px;padding:0 10px;border-radius:10px;font-size:15px;white-space:nowrap;line-height:1.15;text-align:center}
+  .mbar .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;height:50px;padding:0 2px;border-radius:10px;color:var(--muted);font-size:11.5px;font-weight:500;line-height:1.1;letter-spacing:0;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:color 160ms var(--ease),background-color 160ms var(--ease)}
+  .mbar .tab span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar .tab .icon{width:20px;height:20px}
+  .mbar .tab:active{background:var(--raised)}
+  .mbar .tab[aria-current="true"]{color:var(--ink);background:var(--raised)}
+  .mbar .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   .brand{min-height:44px}
   .channels .val a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
 }
 /* very small phones (320px): keep the logo, drop the name so the menu fits */
-@media (max-width:350px){.brand span{display:none}.mbar .btn{padding:0 8px;font-size:14px;gap:6px}.mbar .btn svg{display:none}}
+@media (max-width:350px){.brand span{display:none}.mbar .btn{padding:0 6px;font-size:14px}.mbar .btn svg{display:none}.mbar .tab{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rise,.sweep-track,.fx-grain{animation:none}
@@ -754,8 +760,10 @@ footer{background:var(--navy-deep);color:var(--on-dark-2);padding:64px 0 32px}
 </footer>
 
 <nav class="mbar" id="mbar" aria-label="Quick actions">
-  <a class="btn btn-secondary" href="#academy"><svg class="icon sm" aria-hidden="true"><use href="#i-graduation-cap"/></svg><span data-en="Programmes" data-id="Program">Programmes</span></a>
-  <a class="btn btn-primary" href="#contact"><svg class="icon sm" aria-hidden="true"><use href="#i-message-circle"/></svg><span data-en="Chat on WhatsApp" data-id="Chat WhatsApp">Chat on WhatsApp</span></a>
+  <a class="tab" href="#academy"><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg><span data-en="Academy" data-id="Akademi">Academy</span></a>
+  <a class="tab" href="#technology"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg><span data-en="Technology" data-id="Teknologi">Technology</span></a>
+  <a class="tab" href="#solutions"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg><span data-en="AI solutions" data-id="Solusi AI">AI solutions</span></a>
+  <a class="btn btn-primary" href="#contact" aria-label="Chat on WhatsApp"><svg class="icon sm" aria-hidden="true"><use href="#i-message-circle"/></svg><span>WhatsApp</span></a>
 </nav>
 
 <dialog class="film-dialog" id="filmDialog" aria-label="Skilled hands, smarter care: a 3-minute introduction to Med-AI Tech Academy">
@@ -851,7 +859,12 @@ footer{background:var(--navy-deep);color:var(--on-dark-2);padding:64px 0 32px}
   // shown once the hero buttons have scrolled away, hidden again while the contact panel is on screen
   var heroActs=document.querySelector('.hero .hero-actions'),contactSec=document.getElementById('contact');
   function onScreen(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight}
-  function updateMbar(){mbar.classList.toggle('show',heroActs.getBoundingClientRect().bottom<0&&!onScreen(contactSec))}
+  var mtabs=[].slice.call(mbar.querySelectorAll('.tab'));
+  function updateMbar(){
+    mbar.classList.toggle('show',heroActs.getBoundingClientRect().bottom<0&&!onScreen(contactSec));
+    var mid=window.innerHeight*0.45;
+    mtabs.forEach(function(t){var r=document.querySelector(t.getAttribute('href')).getBoundingClientRect();var on=r.top<=mid&&r.bottom>mid;if(on)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
+  }
   window.addEventListener('scroll',updateMbar,{passive:true});
   window.addEventListener('resize',updateMbar);
   updateMbar();

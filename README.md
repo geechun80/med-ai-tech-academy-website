@@ -37,8 +37,8 @@ All films and photos are AI-generated concept material. Scenes are illustrative.
 - Showroom: Jakarta, Indonesia (`showroom` in `var CONTACT=`)
 
 Every course and product button opens WhatsApp with a ready-written message about that topic.
-On phones, a bar at the bottom of the screen offers "Programmes" and "Chat on WhatsApp"
-(landing page) or shows how many products are picked with "Daftarkan minat" (catalogue).
+On phones, a floating bar at the bottom of the screen offers Academy, Technology, AI solutions
+(the one for the section being read is highlighted) and WhatsApp (landing page) or shows how many products are picked with "Daftarkan minat" (catalogue).
 
 ## Hosting
 
