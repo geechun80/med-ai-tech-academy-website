@@ -3,5 +3,5 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/medaitep/public_html/
-    - /bin/cp -f index.html katalog-produk.html $DEPLOYPATH
+    - /bin/cp -f index.html katalog-produk.html .htaccess $DEPLOYPATH
     - /bin/cp -Rf assets $DEPLOYPATH
