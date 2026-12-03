@@ -33,7 +33,7 @@ All films and photos are AI-generated concept material. Scenes are illustrative.
 
 - WhatsApp: +62 877-7688-1966 (`var CONTACT=` in `index.html`, `var CONFIG =` in `katalog-produk.html`)
 - Email: mediatech.academy@gmail.com
-- Showroom city: not set yet (`showroom` in `var CONTACT=`)
+- Showroom: Jakarta, Indonesia (`showroom` in `var CONTACT=`)
 
 Every course and product button opens WhatsApp with a ready-written message about that topic.
 On phones, a bar at the bottom of the screen offers "Programmes" and "Chat on WhatsApp"

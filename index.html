@@ -409,15 +409,15 @@ footer{background:var(--navy-deep);color:var(--on-dark-2);padding:64px 0 32px}
   .product .link{padding-top:8px}
   .foot-col a{padding:10px 0}
   .enquiry button{height:44px}
-  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(248,250,252,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(27,54,93,.08);transform:translateY(110%);visibility:hidden;transition:transform 240ms var(--ease),visibility 0s linear 240ms}
-  .mbar.show{transform:none;visibility:visible;transition:transform 240ms var(--ease),visibility 0s}
-  .mbar .btn{width:100%;min-width:0;height:48px;padding:0 12px;font-size:15px;white-space:normal;line-height:1.15;text-align:center}
-  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .mbar{position:fixed;z-index:30;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:18px;background:rgba(248,250,252,.94);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(216,226,233,.95);box-shadow:0 12px 32px rgba(27,54,93,.20),0 2px 8px rgba(27,54,93,.10),inset 0 1px 0 rgba(255,255,255,.9);transform:translateY(calc(100% + 28px));visibility:hidden;transition:transform 280ms var(--ease),visibility 0s linear 280ms;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
+  .mbar.show{transform:none;visibility:visible;transition:transform 280ms var(--ease),visibility 0s}
+  .mbar .btn{width:100%;min-width:0;height:46px;padding:0 12px;border-radius:10px;font-size:15px;white-space:normal;line-height:1.15;text-align:center}
+  body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   .brand{min-height:44px}
   .channels .val a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
 }
 /* very small phones (320px): keep the logo, drop the name so the menu fits */
-@media (max-width:350px){.brand span{display:none}.mbar .btn{padding:0 8px;font-size:14px;gap:6px}.mbar .btn-secondary svg{display:none}}
+@media (max-width:350px){.brand span{display:none}.mbar .btn{padding:0 8px;font-size:14px;gap:6px}.mbar .btn svg{display:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rise,.sweep-track,.fx-grain{animation:none}
@@ -790,7 +790,7 @@ footer{background:var(--navy-deep);color:var(--on-dark-2);padding:64px 0 32px}
 
   // ===== Contact details: fill these in before going live =====
   // whatsapp: international format, digits only, e.g. '6281234567890' (62 = Indonesia, no leading 0)
-  var CONTACT={whatsapp:'6287776881966', whatsappDisplay:'+62 877-7688-1966', email:'mediatech.academy@gmail.com', showroom:{en:'', id:''}};
+  var CONTACT={whatsapp:'6287776881966', whatsappDisplay:'+62 877-7688-1966', email:'mediatech.academy@gmail.com', showroom:{en:'Jakarta, Indonesia', id:'Jakarta, Indonesia'}};
 
   // Enquiries: every "Ask about this course", "Request a demonstration" and contact button
   // opens WhatsApp with a ready-written message about that topic. Until a number is set,
